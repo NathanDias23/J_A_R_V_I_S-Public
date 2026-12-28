@@ -1,0 +1,52 @@
+name: CI — Qualidade e Testes Seguros (Windows)
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-safe-tests:
+    name: Lint (ruff) + Testes Seguros (Windows)
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
+      UV_LINK_MODE: copy
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Instalar Python 3.12 via uv
+        run: uv python install 3.12
+
+      - name: Validar consistência do lockfile (uv.lock)
+        run: uv lock --check
+
+      - name: Sincronizar ambiente a partir do lockfile (somente deps travadas + dev)
+        run: uv sync --frozen --python 3.12 --group dev
+
+      - name: Lint estático com ruff
+        run: uv run --no-sync ruff check .
+
+      - name: Verificar versão única via CLI (--version)
+        run: uv run --no-sync python main.py --version
+
+      - name: Executar suíte completa de testes seguros (sem segredos, rede externa ou ações reais)
+        run: uv run --no-sync python scripts/run_safe_tests.py -v
+
+      - name: Smoke test offline do benchmark TTFT/TTFA (--dry-run)
+        run: uv run --no-sync python scripts/benchmark_latency.py --dry-run --runs 3

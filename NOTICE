@@ -1,0 +1,52 @@
+J.A.R.V.I.S.
+Copyright 2026 J.A.R.V.I.S. Contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+================================================================================
+Third-Party Attributions (Apache License, Version 2.0 — Section 4)
+================================================================================
+
+1. OpenJarvis
+   Upstream repository: https://github.com/open-jarvis/OpenJarvis
+   Authors / Affiliation: Stanford Scaling Intelligence Lab & Hazy Research
+                          (OpenJarvis Contributors)
+   License: Apache License, Version 2.0
+   Derived / adapted components in this repository:
+   - integrations/openjarvis/__init__.py
+   - integrations/openjarvis/adapter.py
+   - integrations/openjarvis/loop_guard.py
+   - integrations/openjarvis/telemetry.py
+   - integrations/openjarvis/skill_catalog.py
+   - skills/openjarvis/local-first-audit/SKILL.md
+   - Integration wiring in core/config.py, core/bootstrap.py,
+     core/connections_manager.py, core/doctor.py,
+     skills/builtin/fusion_engines_skill.py, integrations/agents/factory.py,
+     integrations/agents/office.py and ui/server.py.
+   Modifications: Reimplemented and adapted in Python stdlib to integrate with
+   J.A.R.V.I.S. MultiProviderLLMRouter, PermissionPolicy, AuditLogger SHA-256,
+   universal PII scrubbing and Fortress loopback security guards.
+
+2. OpenUltron
+   Upstream repository: https://github.com/codeWithNitish01/OpenUltron
+   Authors: OpenUltron Contributors (itself a derivative of Stanford OpenJarvis)
+   License: Apache License, Version 2.0
+   Derived / adapted components in this repository:
+   - integrations/openultron/__init__.py
+   - integrations/openultron/adapter.py
+   - integrations/openultron/pilot.py
+   - integrations/openultron/privacy_guard.py
+   - integrations/openultron/routines.py
+   - Integration wiring in core/config.py, core/bootstrap.py,
+     core/connections_manager.py, core/doctor.py, core/orchestrator.py,
+     core/security.py, skills/builtin/fusion_engines_skill.py,
+     integrations/agents/factory.py, integrations/agents/office.py and
+     ui/server.py.
+   Modifications: Reimplemented and hardened for J.A.R.V.I.S. with unconditional
+   two-step confirmation (PermissionPolicy), remote-channel denial, AuditLogger
+   SHA-256 logging, expanded OWASP LLM02 PII/secret patterns (including CPF,
+   labelled phones and Cerebras keys), loopback-only OmniRoute checks and safe
+   simulation for UIA click/type/press verbs.
+
+See THIRD_PARTY_NOTICES.md for the complete file-by-file inventory and
+modification log.

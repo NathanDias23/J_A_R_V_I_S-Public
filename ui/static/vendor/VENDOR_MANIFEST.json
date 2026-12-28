@@ -1,0 +1,117 @@
+{
+  "vendor_policy": "No CDN at runtime. All assets pinned and stored locally.",
+  "packages": [
+    {
+      "name": "@fontsource/oxanium",
+      "version": "6.0.0",
+      "license": "OFL-1.1",
+      "license_file": "fonts/OFL-1.1.txt",
+      "source": "https://www.npmjs.com/package/@fontsource/oxanium/v/6.0.0",
+      "files": [
+        {
+          "file": "fonts/oxanium-latin-400-normal.woff2",
+          "bytes": 8388,
+          "sha256": "2432ccf2e329ffb8"
+        },
+        {
+          "file": "fonts/oxanium-latin-600-normal.woff2",
+          "bytes": 8452,
+          "sha256": "cb7954d8e75accd6"
+        },
+        {
+          "file": "fonts/oxanium-latin-700-normal.woff2",
+          "bytes": 8320,
+          "sha256": "7e4a2dd9c11bae9d"
+        },
+        {
+          "file": "fonts/oxanium-latin-800-normal.woff2",
+          "bytes": 8348,
+          "sha256": "a1544423f70407e7"
+        },
+        {
+          "file": "fonts/oxanium-latin-ext-400-normal.woff2",
+          "bytes": 4404,
+          "sha256": "94ee7753d27e6fba"
+        },
+        {
+          "file": "fonts/oxanium-latin-ext-600-normal.woff2",
+          "bytes": 4504,
+          "sha256": "e553ac9ccebe550a"
+        },
+        {
+          "file": "fonts/oxanium-latin-ext-700-normal.woff2",
+          "bytes": 4404,
+          "sha256": "807bcc1d1e7a76cd"
+        },
+        {
+          "file": "fonts/oxanium-latin-ext-800-normal.woff2",
+          "bytes": 4472,
+          "sha256": "eae5d8a52899e6aa"
+        }
+      ]
+    },
+    {
+      "name": "@fontsource/exo-2",
+      "version": "6.0.1",
+      "license": "OFL-1.1",
+      "license_file": "fonts/OFL-1.1.txt",
+      "source": "https://www.npmjs.com/package/@fontsource/exo-2/v/6.0.1",
+      "files": [
+        {
+          "file": "fonts/exo-2-latin-400-normal.woff2",
+          "bytes": 18152,
+          "sha256": "1daf7c36f6b95752"
+        },
+        {
+          "file": "fonts/exo-2-latin-500-normal.woff2",
+          "bytes": 18660,
+          "sha256": "3493a375fa15f269"
+        },
+        {
+          "file": "fonts/exo-2-latin-600-normal.woff2",
+          "bytes": 18840,
+          "sha256": "e7efce7d94d5aa37"
+        },
+        {
+          "file": "fonts/exo-2-latin-700-normal.woff2",
+          "bytes": 18808,
+          "sha256": "500c67f374a0ea6e"
+        },
+        {
+          "file": "fonts/exo-2-latin-ext-400-normal.woff2",
+          "bytes": 11828,
+          "sha256": "7121b524e4c798f5"
+        },
+        {
+          "file": "fonts/exo-2-latin-ext-500-normal.woff2",
+          "bytes": 12308,
+          "sha256": "476b3e5fe27a8a29"
+        },
+        {
+          "file": "fonts/exo-2-latin-ext-600-normal.woff2",
+          "bytes": 12468,
+          "sha256": "e28b77985a2eebea"
+        },
+        {
+          "file": "fonts/exo-2-latin-ext-700-normal.woff2",
+          "bytes": 12440,
+          "sha256": "15c678b962910b80"
+        }
+      ]
+    },
+    {
+      "name": "natural-earth-110m-land",
+      "version": "5.1.2",
+      "license": "Public Domain",
+      "license_file": "geo/PUBLIC_DOMAIN.txt",
+      "source": "https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_land.geojson",
+      "files": [
+        {
+          "file": "geo/ne_110m_land.json",
+          "bytes": 75679,
+          "sha256": "7e9daba3f18a43cb"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J.A.R.V.I.S. // NEURAL HUD 3D {{JARVIS_VERSION}} — Multi-IA, HQ 6 Andares (29 Agentes), Globo 3D &amp; Conexões</title>
+  <link rel="stylesheet" href="/static/css/tokens.css" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/css/glassmorphism_v10.css" />
+</head>
+<body data-state="idle" data-view="core" data-mode="full" data-perf="equilibrado">
+  <!-- Abertura animada (<= 2s, pulável e respeitando prefers-reduced-motion) -->
+  <div id="hud-boot-intro" class="hud-boot-intro" role="status" aria-label="Inicializando J.A.R.V.I.S.">
+    <div class="boot-ring" aria-hidden="true"></div>
+    <div class="boot-title">J.A.R.V.I.S.</div>
+    <div class="boot-sub">Sincronizando núcleo neural {{JARVIS_VERSION}}...</div>
+    <div class="boot-bar-track"><div class="boot-bar-fill"></div></div>
+    <button type="button" id="boot-skip-btn" class="boot-skip-btn">Pular abertura</button>
+  </div>
+
+  <!-- Camada 0: Fundo cósmico com aurora multicolorida, estrelas em parallax leve e grade -->
+  <div class="hud-aurora-layer" aria-hidden="true"></div>
+  <div id="hud-stars-layer" class="hud-stars-layer" aria-hidden="true"></div>
+  <div class="hud-cosmic-bg" aria-hidden="true"></div>
+
+  <!-- ==================== CABEÇALHO UNIFICADO 64px (COM ILHA INTEGRADA) ==================== -->
+  <header class="hud-topbar" id="hud-topbar">
+    <div class="topbar-left">
+      <div class="jarvis-crest-row" title="J.A.R.V.I.S. {{JARVIS_VERSION}}">
+        <svg class="jarvis-crest" viewBox="0 0 48 48" aria-hidden="true">
+          <polygon points="24,4 42,14 24,44 6,14" fill="none" stroke="currentColor" stroke-width="2.2" />
+          <polygon points="24,11 35,17 24,35 13,17" fill="currentColor" opacity="0.26" />
+          <path d="M16 16 L24 28 L32 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="24" cy="14" r="2.8" fill="#FFB547" />
+        </svg>
+        <div class="brand-text-wrap">
+          <h1 id="hud-title" class="jarvis-wordmark">J.A.R.V.I.S.</h1>
+          <span class="jarvis-version-chip">{{JARVIS_VERSION}}</span>
+        </div>
+      </div>
+
+      <!-- Ilha Dinâmica integrada ao cabeçalho (expande drawer sob demanda e preserva modo --island) -->
+      <aside id="dynamic-island" class="dynamic-island header-island" aria-label="Ilha Dinâmica J.A.R.V.I.S.">
+        <div id="island-pill" class="island-pill">
+          <span id="island-dot" class="island-dot" aria-hidden="true"></span>
+          <span id="island-status-text" class="island-status-text island-only">J.A.R.V.I.S. pronto, Senhor.</span>
+          <div class="island-quick-actions">
+            <button type="button" class="island-icon-btn island-only" data-cmd="musica anterior" title="Faixa anterior" aria-label="Faixa anterior">⏮</button>
+            <button type="button" class="island-icon-btn" data-cmd="tocar musica" title="Tocar / Pausar mídia" aria-label="Tocar ou pausar mídia">⏯</button>
+            <button type="button" class="island-icon-btn island-only" data-cmd="proxima musica" title="Próxima faixa" aria-label="Próxima faixa">⏭</button>
+            <button type="button" id="island-rem-btn" class="island-chip-btn" title="Central de Lembretes">🔔 <span id="island-rem-count">0</span></button>
+            <button type="button" id="island-pin-btn" class="island-chip-btn island-only" title="Fixar janela sempre no topo do Windows (Always-on-Top)">📌 Fixar</button>
+            <button type="button" id="island-delivery-btn" class="island-chip-btn accent hidden" title="Última entrega de agente">📄 Entrega</button>
+            <button type="button" id="island-expand-btn" class="island-icon-btn" title="Abrir / fechar central rápida da Ilha" aria-label="Expandir Ilha">▾</button>
+            <button type="button" id="island-exit-btn" class="island-chip-btn island-only" title="Voltar ao HUD completo">HUD</button>
+          </div>
+        </div>
+
+        <div id="island-drawer" class="island-drawer hidden">
+          <div class="island-tabs">
+            <button type="button" class="island-tab active" data-island-tab="reminders">Lembretes</button>
+            <button type="button" class="island-tab" data-island-tab="confirm">Confirmação</button>
+            <button type="button" class="island-tab" data-island-tab="business">Mídia &amp; Entregas</button>
+          </div>
+
+          <div id="island-pane-reminders" class="island-pane">
+            <div id="island-reminders-list" class="island-rem-list">
+              <div class="hud-empty-state"><strong>Nenhum lembrete pendente</strong><span class="hud-empty-hint">Crie abaixo ou diga &ldquo;me lembra amanhã 13:00 revisar metas&rdquo;.</span></div>
+            </div>
+            <form id="island-rem-form" class="island-inline-form">
+              <input id="island-rem-due" class="ge-input island-due-input" type="text" placeholder="Amanhã 13:00" aria-label="Horário do lembrete" />
+              <input id="island-rem-title" class="ge-input" type="text" placeholder="Ex.: Enviar proposta comercial" required aria-label="Título do lembrete" />
+              <button type="submit" class="hud-btn primary tiny-btn">+ Salvar</button>
+            </form>
+          </div>
+
+          <div id="island-pane-confirm" class="island-pane hidden">
+            <div id="island-confirm-text" class="island-confirm-text">Nenhuma ação sensível aguardando aprovação.</div>
+            <div id="island-confirm-actions" class="btn-row hidden">
+              <button type="button" id="island-confirm-yes" class="hud-btn danger tiny-btn">✓ Aprovar Ação</button>
+              <button type="button" id="island-confirm-no" class="hud-btn subtle tiny-btn">✕ Cancelar</button>
+            </div>
+          </div>
+
+          <div id="island-pane-business" class="island-pane hidden">
+            <div class="btn-row">
+              <button type="button" class="hud-btn subtle tiny-btn" data-cmd="musica anterior">⏮ Anterior</button>
+              <button type="button" class="hud-btn subtle tiny-btn" data-cmd="tocar musica">⏯ Play/Pause</button>
+              <button type="button" class="hud-btn subtle tiny-btn" data-cmd="proxima musica">⏭ Próxima</button>
+              <button type="button" class="hud-btn subtle tiny-btn" id="island-pin-drawer-btn" title="Fixar janela no topo">📌 Fixar Topo</button>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="hud-btn primary tiny-btn" data-cmd="radar de ofertas tecnologia">⚡ Radar Afiliados</button>
+              <button type="button" class="hud-btn subtle tiny-btn" data-cmd="relatorio de receita mensal">📊 Receita</button>
+              <button type="button" id="island-open-office-btn" class="hud-btn subtle tiny-btn">🏢 HQ 6F</button>
+            </div>
+            <div id="island-last-delivery-box" class="island-delivery-summary">Nenhuma entrega recente de agente.</div>
+          </div>
+
+          <form id="island-quick-cmd-form" class="island-inline-form island-only">
+            <input id="island-quick-cmd-input" class="ge-input" type="text" placeholder="Comando rápido (ex.: me lembra amanhã 13:00 revisar metas)" />
+            <button type="submit" class="hud-btn primary tiny-btn">Enviar</button>
+          </form>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Navegação central com ícones (todas as 7 abas preservadas) -->
+    <nav class="hud-nav" aria-label="Módulos do HUD">
+      <button type="button" id="tab-core" class="nav-tab active" data-view="core">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9" stroke-dasharray="4 3"/></svg>
+        <span>Núcleo</span>
+      </button>
+      <button type="button" id="tab-gods-eye" class="nav-tab" data-view="gods-eye">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+        <span>Olho de Deus</span>
+      </button>
+      <button type="button" id="tab-agents" class="nav-tab" data-view="agents">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 12h6M9 16h6"/></svg>
+        <span>HQ 6F</span>
+      </button>
+      <button type="button" id="tab-workspaces" class="nav-tab" data-view="workspaces">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/></svg>
+        <span>Workspaces</span>
+      </button>
+      <button type="button" id="tab-cyber-lab" class="nav-tab" data-view="cyber-lab">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3l8 3.5v5.5c0 4.6-3.2 8-8 9-4.8-1-8-4.4-8-9V6.5L12 3z"/></svg>
+        <span>Cyber</span>
+      </button>
+      <button type="button" id="tab-connections" class="nav-tab" data-view="connections">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M10 14l4-4"/><path d="M7 17l-2 2a3 3 0 0 1-4-4l3-3a3 3 0 0 1 4 0"/><path d="M17 7l2-2a3 3 0 0 1 4 4l-3 3a3 3 0 0 1-4 0"/></svg>
+        <span>Conexões</span>
+      </button>
+      <button type="button" id="tab-polyglot" class="nav-tab" data-view="polyglot">
+        <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 12h4l2-6 4 12 2-6h4"/></svg>
+        <span>Doctor</span>
+      </button>
+    </nav>
+
+    <!-- Estado escrito + controles enxutos -->
+    <div class="topbar-right">
+      <span class="state-pill" id="state-pill" aria-live="polite">
+        <span class="status-led" id="status-led" aria-hidden="true"></span>
+        <span id="state-pill-text">REPOUSO</span>
+      </span>
+      <span class="fps-pill full-only" id="hud-fps-pill" title="Quadros por segundo no loop gráfico único">-- FPS</span>
+      <select id="perf-mode-select" class="hud-select perf-select full-only" aria-label="Modo de desempenho gráfico" title="Modo gráfico (auto-rebaixa se < 30 fps)">
+        <option value="eco">Econômico</option>
+        <option value="equilibrado" selected>Equilibrado</option>
+        <option value="maximo">Máximo</option>
+      </select>
+      <button type="button" id="island-mode-btn" class="hud-btn subtle tiny-btn full-only" title="Alternar modo Ilha Dinâmica flutuante">Ilha</button>
+      <button type="button" id="widget-mode-btn" class="hud-btn subtle tiny-btn" title="Alternar entre HUD completo e Widget compacto">Widget</button>
+      <button type="button" id="fullscreen-btn" class="hud-btn subtle tiny-btn full-only" title="Tela cheia" aria-label="Tela cheia">⛶</button>
+    </div>
+  </header>
+
+  <!-- ==================== ABA 1: PALCO PRINCIPAL (REFERÊNCIA JARVIS-PROTOTIPO) ==================== -->
+  <main id="view-core" class="prototype-stage">
+    <!-- Camada 2: Núcleo Central Full-Stage -->
+    <div class="stage-core-wrap" id="core-container">
+      <canvas id="orbital-core-canvas" class="orbital-core-canvas" aria-label="Núcleo Holográfico 3D do JARVIS"></canvas>
+
+      <!-- Rosto customizado opcional sobre o centro do núcleo -->
+      <div class="custom-face-overlay hidden" id="custom-face-wrap">
+        <img id="custom-face-img" class="custom-face" alt="Interface Customizada JARVIS" />
+      </div>
+    </div>
+
+    <!-- Topo do Palco: Estado Vivo em destaque + Frase Atual + Controles 3D discretos -->
+    <div class="stage-header-overlay">
+      <div class="core-top-bar full-only">
+        <div class="core-3d-hint">Arraste o núcleo • Clique para falar • Ctrl+K comandos</div>
+        <div class="gesture-3d-pill">
+          <button type="button" id="gesture-explode-btn" class="micro-pill-btn" title="Explodir/recolher camadas 3D do holograma">Explodir 3D</button>
+          <button type="button" id="gesture-reset-btn" class="micro-pill-btn" title="Restaurar posição 3D">Reset 3D</button>
+          <button type="button" id="gesture-cam-btn" class="micro-pill-btn" title="Telemetria gestual por webcam (desligada por padrão)">Gestos: OFF</button>
+        </div>
+      </div>
+
+      <div class="stage-state-hero" aria-live="polite">
+        <div class="state-label" id="state-label">REPOUSO</div>
+        <div class="state-detail" id="state-detail">Toque no núcleo, clique em Falar ou digite um comando.</div>
+      </div>
+
+      <!-- Aviso vivo "Ouvindo" com medidor real de volume + botão Cancelar (palmas / wake word / microfone) -->
+      <div id="listening-alert-bar" class="listening-alert-bar hidden" role="status" aria-live="assertive">
+        <span class="listening-pulse-dot" aria-hidden="true"></span>
+        <span id="listening-alert-text" class="listening-alert-text">Ouvindo você — pode falar</span>
+        <div class="listening-level-track" aria-hidden="true">
+          <div id="listening-level-fill" class="listening-level-fill"></div>
+        </div>
+        <button type="button" id="cancel-listening-btn" class="listening-cancel-btn">Cancelar</button>
+      </div>
+
+      <!-- Alerta flutuante de Duas Palmas / Wake-Word -->
+      <div class="core-hud-badge" id="clap-flash-badge" role="status"></div>
+    </div>
+
+    <!-- Banner de Confirmação de Segurança em 2 Etapas (sempre visível quando houver ação pendente) -->
+    <div id="confirmation-banner" class="confirmation-banner stage-confirm-banner hidden" role="alert">
+      <div class="confirm-title">CONFIRMAÇÃO DE SEGURANÇA EXIGIDA</div>
+      <p id="confirm-summary"></p>
+      <div class="confirm-actions">
+        <button type="button" id="confirm-yes" class="hud-btn danger">Confirmar Execução</button>
+        <button type="button" id="confirm-no" class="hud-btn subtle">Cancelar</button>
+      </div>
+    </div>
+
+    <!-- Carrossel do Briefing Proativo (sob demanda) -->
+    <div id="briefing-overlay" class="briefing-overlay hidden" role="dialog" aria-label="Briefing Proativo">
+      <div class="briefing-header">
+        <span class="briefing-tag">BRIEFING PROATIVO // J.A.R.V.I.S.</span>
+        <button type="button" id="briefing-close-btn" class="hud-btn subtle tiny-btn" aria-label="Fechar Briefing">✕</button>
+      </div>
+      <div class="briefing-steps" id="briefing-steps"></div>
+      <div class="briefing-body" id="briefing-body"></div>
+      <div class="briefing-footer">
+        <button type="button" id="briefing-prev-btn" class="hud-btn subtle tiny-btn">◀ Anterior</button>
+        <div class="briefing-actions" id="briefing-extra-actions"></div>
+        <button type="button" id="briefing-next-btn" class="hud-btn primary tiny-btn">Próximo ▶</button>
+      </div>
+    </div>
+
+    <!-- ==================== PAINÉIS SOB DEMANDA (ABREM POR VOZ, TEXTO OU BOTÃO) ==================== -->
+
+    <!-- Painel Sob Demanda 1: Conversa -->
+    <aside id="drawer-chat" class="stage-drawer" aria-label="Conversa com J.A.R.V.I.S.">
+      <div class="stage-drawer-head">
+        <h2>💬 Conversa</h2>
+        <div class="stage-drawer-head-actions">
+          <button type="button" id="toggle-console-btn" class="micro-pill-btn" title="Expandir área de conversa">Expandir</button>
+          <button type="button" class="drawer-close-btn" data-close-drawer aria-label="Fechar painel">✕</button>
+        </div>
+      </div>
+      <div class="neural-console-box" id="neural-console-box">
+        <div id="chat-feed" class="chat-feed">
+          <div class="hud-skeleton-stack" id="chat-loading-skeleton">
+            <span class="hud-skeleton" style="width:72%"></span>
+            <span class="hud-skeleton" style="width:90%"></span>
+          </div>
+        </div>
+        <div id="multi-ai-live-bar" class="multi-ai-bar hidden" aria-live="polite"></div>
+      </div>
+    </aside>
+
+    <!-- Painel Sob Demanda 2: Hoje & Sistema (preserva GESTÃO DIÁRIA e todos os IDs) -->
+    <aside id="drawer-hoje" class="stage-drawer side-col left-col" aria-label="Hoje e Saúde do Sistema">
+      <div class="stage-drawer-head">
+        <h2>📅 GESTÃO DIÁRIA &amp; SISTEMA</h2>
+        <button type="button" class="drawer-close-btn" data-close-drawer aria-label="Fechar painel">✕</button>
+      </div>
+      <div class="stage-drawer-body">
+        <div class="drawer-meta-bar">
+          <span id="live-datetime">--</span>
+          <span id="live-coords">SÃO PAULO, SP</span>
+        </div>
+
+        <!-- Agenda & Tarefas -->
+        <section class="glass-card">
+          <div class="card-head">
+            <span class="card-icon">🗓</span>
+            <h2>Agenda &amp; Tarefas do Dia</h2>
+            <button type="button" class="micro-pill-btn" id="open-briefing-btn">Briefing</button>
+          </div>
+          <div id="agenda-list" class="agenda-list">
+            <div class="hud-skeleton-stack"><span class="hud-skeleton" style="width:80%"></span><span class="hud-skeleton" style="width:62%"></span></div>
+          </div>
+          <div class="pill-strip">
+            <button type="button" class="chip-btn" data-cmd="JARVIS, bom dia">Bom Dia</button>
+            <button type="button" class="chip-btn" data-cmd="JARVIS, triagem">Triagem</button>
+            <button type="button" class="chip-btn" data-cmd="JARVIS, diagnostico pc">Saúde PC</button>
+            <button type="button" class="chip-btn" data-cmd="JARVIS, jarvis doctor">Doctor</button>
+          </div>
+        </section>
+
+        <!-- Telemetria & Desempenho (CPU / RAM / Disco / Bateria) -->
+        <section class="glass-card">
+          <div class="card-head">
+            <span class="card-icon">📈</span>
+            <h2>Saúde do PC &amp; Telemetria</h2>
+            <span class="micro-badge" id="ping-val">-- ms</span>
+          </div>
+          <div class="telemetry-split">
+            <canvas id="mini-trend-canvas" class="hidpi-canvas"></canvas>
+            <div class="bars-stack">
+              <div class="mini-bar-row">
+                <div class="mini-bar-lbl"><span>CPU</span><strong id="cpu-val">--</strong></div>
+                <div class="progress-track"><div class="progress-bar cyan" id="cpu-bar"></div></div>
+              </div>
+              <div class="mini-bar-row">
+                <div class="mini-bar-lbl"><span>RAM</span><strong id="ram-val">--</strong></div>
+                <div class="progress-track"><div class="progress-bar gold" id="ram-bar"></div></div>
+              </div>
+              <div class="mini-bar-row">
+                <div class="mini-bar-lbl"><span>Disco</span><strong id="disk-val">--</strong></div>
+                <div class="progress-track"><div class="progress-bar emerald" id="disk-bar"></div></div>
+              </div>
+            </div>
+          </div>
+          <div id="ram-health-hint" class="drawer-health-hint hidden"></div>
+          <div class="hw-telemetry-strip">
+            <div class="hw-metric-inline">
+              <span>Bateria</span>
+              <div class="battery-shell"><div class="battery-fill" id="battery-bar"></div></div>
+              <strong id="battery-val">--%</strong>
+            </div>
+            <div class="power-matrix" id="power-matrix" title="Carga de energia do sistema">
+              <span class="pm-cell on"></span><span class="pm-cell on"></span><span class="pm-cell on"></span>
+              <span class="pm-cell on"></span><span class="pm-cell on"></span><span class="pm-cell"></span><span class="pm-cell"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Assistência Cognitiva -->
+        <section class="glass-card">
+          <div class="card-head">
+            <span class="card-icon">⚙</span>
+            <h2>Assistência Cognitiva</h2>
+            <span class="micro-badge" id="ollama-badge">OLLAMA OFF</span>
+          </div>
+          <div class="cog-grid">
+            <div class="cog-info">
+              <div class="kv-line"><span>Agentes</span><strong id="cog-agents-count">--</strong></div>
+              <div class="kv-line"><span>Fila</span><strong id="cog-tasks-count">--</strong></div>
+              <div class="kv-line"><span>Núcleo IA</span><strong id="llm-status">--</strong></div>
+              <div class="kv-line"><span>Maestri</span><strong id="cog-maestri-status">--</strong></div>
+              <select id="local-mode-select" class="hud-select compact-select" aria-label="Política Local-First">
+                <option value="auto">Auto (Fallback Local)</option>
+                <option value="eco">Econômico (Simples Local)</option>
+                <option value="local_first">Priorizar Local</option>
+                <option value="local_only">Somente Local</option>
+                <option value="off">Somente Nuvem</option>
+              </select>
+            </div>
+            <div class="sync-gauge-wrap" title="Índice de Saúde e Sincronia Neural">
+              <svg class="sync-gauge" viewBox="0 0 110 110">
+                <circle class="gauge-bg" cx="55" cy="55" r="44" />
+                <circle class="gauge-arc" id="neural-sync-arc" cx="55" cy="55" r="44" stroke-dasharray="276.46" stroke-dashoffset="16" />
+              </svg>
+              <div class="sync-gauge-text">
+                <strong id="neural-sync-pct">--</strong>
+                <span>SINCRONIA</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Memória & Segundo Cérebro -->
+        <section class="glass-card">
+          <div class="card-head">
+            <span class="card-icon">💾</span>
+            <h2>Memória &amp; 2º Cérebro</h2>
+            <button type="button" class="micro-pill-btn" data-cmd="JARVIS, sincronizar hd">Sincronizar</button>
+          </div>
+          <div class="wave-subhead">
+            <span>Atividade Neural</span>
+            <span id="hd-status">--</span>
+          </div>
+          <canvas id="quantum-wave-canvas" class="quantum-wave-canvas hidpi-canvas"></canvas>
+          <div class="mem-footer">
+            <span>Notas: <strong id="kb-count">--</strong></span>
+            <span>Pendentes: <strong id="sync-status">0</strong></span>
+            <span>Voz: <strong id="voice-status">--</strong></span>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Painel Sob Demanda 3: Mundo (preserva TELEMETRIA GLOBAL e todos os IDs) -->
+    <aside id="drawer-mundo" class="stage-drawer side-col right-col" aria-label="Mundo, Clima e Mercado">
+      <div class="stage-drawer-head">
+        <h2>🌍 TELEMETRIA GLOBAL &amp; MUNDO</h2>
+        <div class="stage-drawer-head-actions">
+          <button type="button" class="micro-pill-btn" id="refresh-telemetry-btn" title="Atualizar sensores externos">↻ Atualizar</button>
+          <button type="button" class="drawer-close-btn" data-close-drawer aria-label="Fechar painel">✕</button>
+        </div>
+      </div>
+      <div class="stage-drawer-body">
+        <div id="mundo-telemetry-state" class="hud-empty-state">
+          <strong>Coletando sensores externos...</strong>
+          <span class="hud-empty-hint">Clima, ISS e mercado serão exibidos assim que a varredura concluir.</span>
+        </div>
+
+        <!-- Clima Regional -->
+        <section class="glass-card">
+          <div class="card-head">
+            <span class="card-icon">🛰</span>
+            <h2>Clima Regional &amp; Satélite</h2>
+          </div>
+          <div class="astro-grid">
+            <canvas id="earth-sat-canvas" class="hidpi-canvas"></canvas>
+            <div class="astro-data">
+              <div class="astro-title" id="right-weather-city">SÃO PAULO, SP</div>
+              <div class="weather-big-temp" id="right-weather-temp">Sem dados</div>
+              <div class="weather-mini-cond" id="right-weather-cond">Aguardando primeira varredura...</div>
+              <div class="kv-line"><span>Vento</span><strong id="right-weather-wind">Sem dados</strong></div>
+              <div class="kv-line"><span>Clima Espacial</span><strong id="right-noaa-kp">Sem dados</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Mercado & Radar -->
+        <section class="glass-card">
+          <div class="card-head">
+            <span class="card-icon">📡</span>
+            <h2>Mercado &amp; Radar Global</h2>
+          </div>
+          <div class="astro-grid">
+            <canvas id="deepspace-canvas" class="hidpi-canvas"></canvas>
+            <div class="astro-data">
+              <div class="astro-title">Cotações &amp; Eventos</div>
+              <div class="kv-line"><span>Dólar (USD)</span><strong id="right-usd">Sem dados</strong></div>
+              <div class="kv-line"><span>Ibovespa</span><strong id="right-ibov">Sem dados</strong></div>
+              <div class="kv-line"><span>Eventos</span><strong id="right-events-count">Sem dados</strong></div>
+              <div class="kv-line"><span>Conectores</span><strong id="integrations-status">--</strong></div>
+            </div>
+          </div>
+          <div class="pill-strip">
+            <button type="button" class="chip-btn accent" data-cmd="JARVIS, olho de deus">Abrir Olho de Deus</button>
+            <button type="button" class="chip-btn" data-cmd="JARVIS, limpar temporarios">Limpeza Segura</button>
+            <button type="button" class="chip-btn" data-cmd="JARVIS, mercado financeiro">Bolsas</button>
+          </div>
+        </section>
+
+        <!-- ISS & Astrometria -->
+        <section class="glass-card">
+          <div class="card-head">
+            <span class="card-icon">🪐</span>
+            <h2>Estação Espacial (ISS)</h2>
+          </div>
+          <div class="astro-grid">
+            <canvas id="astrometrics-canvas" class="hidpi-canvas"></canvas>
+            <div class="astro-data">
+              <div class="astro-title">Órbita ao Vivo</div>
+              <div class="kv-line"><span>Latitude</span><strong id="right-iss-lat">Sem dados</strong></div>
+              <div class="kv-line"><span>Longitude</span><strong id="right-iss-lon">Sem dados</strong></div>
+              <div class="kv-line"><span>Altitude</span><strong id="right-iss-alt">Sem dados</strong></div>
+              <div class="kv-line"><span>Velocidade</span><strong id="right-iss-vel">Sem dados</strong></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- ==================== BARRA INFERIOR CURTA (ESTILO PROTOTIPO) ==================== -->
+    <div class="stage-footer">
+      <!-- Popover [ Mais ] com todas as ações avançadas de voz, IA e núcleo preservadas -->
+      <div id="more-actions-popover" class="more-popover hidden" role="dialog" aria-label="Mais controles de voz e núcleo">
+        <div class="more-popover-head">
+          <span>Controles de Voz, IA &amp; Núcleo</span>
+          <button type="button" id="more-popover-close" class="drawer-close-btn" aria-label="Fechar menu Mais">✕</button>
+        </div>
+        <div class="more-wave-row">
+          <span class="vm-tag">MODULAÇÃO</span>
+          <canvas id="voice-wave-canvas" class="voice-wave-canvas hidpi-canvas"></canvas>
+        </div>
+        <div class="more-actions-grid">
+          <button type="button" id="clap-toggle-btn" class="more-action-btn" title="Ativar/desativar detecção de Duas Palmas (1000–4000 Hz)">
+            <span>👏</span><span id="clap-btn-lbl">Palmas</span>
+          </button>
+          <button type="button" id="calibrate-clap-btn" class="more-action-btn" title="Calibrar Palmas / Microfone para o ruído real">
+            <span>🎚</span><span>Calibrar</span>
+          </button>
+          <button type="button" id="voice-trigger-mode-btn" class="more-action-btn" title="Alternar Wake-Word Rígido vs Push-to-Talk">
+            <span>🛡</span><span id="trigger-mode-lbl">Wake</span>
+          </button>
+          <button type="button" id="stop-speech-btn" class="more-action-btn" title="Silenciar fala em andamento">
+            <span>🔇</span><span>Calar</span>
+          </button>
+          <button type="button" id="barge-in-btn" class="more-action-btn" title="Interromper fala e ouvir agora">
+            <span>⚡</span><span>Interromper</span>
+          </button>
+          <button type="button" id="headset-mode-btn" class="more-action-btn" title="Modo Fone de Ouvido">
+            <span>🎧</span><span>Fone</span>
+          </button>
+          <button type="button" id="deep-mode-btn" class="more-action-btn" title="Alternar Modo Rápido (zero thinking) vs Modo Sagaz/Profundo">
+            <span>🧠</span><span id="deep-mode-lbl">Rápido</span>
+          </button>
+          <button type="button" id="multi-ai-btn" class="more-action-btn" title="Consultar múltiplas IAs em paralelo">
+            <span>⚡</span><span>Multi-IA</span>
+          </button>
+          <button type="button" id="open-gods-eye-quick" class="more-action-btn" title="Abrir aba Olho de Deus">
+            <span>👁</span><span>Olho de Deus</span>
+          </button>
+          <button type="button" id="ui-sounds-btn" class="more-action-btn" aria-pressed="false" title="Ativar/desativar sons sutis de interface (mudos automaticamente ao ouvir)">
+            <span>🔊</span><span id="ui-sounds-lbl">Sons: OFF</span>
+          </button>
+          <label class="more-action-btn" title="Substituir o centro por uma imagem customizada">
+            <span>🖼</span><span>Rosto</span>
+            <input type="file" id="face-upload" accept=".png,.jpg,.jpeg,.webp,.gif,.svg" hidden />
+          </label>
+          <button type="button" id="reset-face-btn" class="more-action-btn hidden" title="Restaurar núcleo 3D padrão">
+            <span>↺</span><span>Padrão 3D</span>
+          </button>
+        </div>
+        <label class="browser-tts-micro">
+          <input type="checkbox" id="browser-tts-toggle" checked />
+          <span>Usar voz reserva do navegador quando o motor neural estiver indisponível</span>
+        </label>
+      </div>
+
+      <!-- Barra interativa do Modo Demonstração (?demo=estados) — visível apenas quando ativada -->
+      <div id="demo-states-bar" class="demo-states-bar hidden" role="region" aria-label="Modo demonstração de estados">
+        <span class="demo-tag">DEMO</span>
+        <button type="button" class="demo-state-btn" data-demo-state="idle"><span class="demo-dot" style="background:#22D3EE"></span>Repouso</button>
+        <button type="button" class="demo-state-btn" data-demo-state="listening"><span class="demo-dot" style="background:#34F5A0"></span>Ouvindo</button>
+        <button type="button" class="demo-state-btn" data-demo-state="thinking"><span class="demo-dot" style="background:#A78BFA"></span>Pensando</button>
+        <button type="button" class="demo-state-btn" data-demo-state="speaking"><span class="demo-dot" style="background:#FFB547"></span>Falando</button>
+        <button type="button" class="demo-state-btn" data-demo-state="acting"><span class="demo-dot" style="background:#F472B6"></span>Executando</button>
+        <button type="button" class="demo-state-btn" data-demo-state="error"><span class="demo-dot" style="background:#FF4D6D"></span>Erro</button>
+        <span class="demo-sep" aria-hidden="true"></span>
+        <button type="button" id="demo-clap-btn" class="demo-ctrl-btn" title="Simular duas palmas com onda de ativação">👏 Palmas</button>
+        <button type="button" id="demo-auto-btn" class="demo-ctrl-btn">⏸ Pausar ciclo</button>
+        <button type="button" id="demo-exit-btn" class="demo-ctrl-btn" title="Encerrar demonstração">✕ Sair</button>
+      </div>
+
+      <!-- Linha 1: Botão Falar (herói) + 4 Ações + [ Mais ] -->
+      <div class="stage-action-bar">
+        <button type="button" id="handsfree-btn" class="hero-mic-btn" title="Escuta automática mãos-livres (clique e fale)">
+          <span class="mic-dot" aria-hidden="true"></span>
+          <span id="hf-label">Falar</span>
+        </button>
+
+        <div class="stage-quick-4" role="group" aria-label="Ações rápidas">
+          <button type="button" id="btn-drawer-chat" class="stage-pill-btn" data-open-drawer="chat">💬 Conversa</button>
+          <button type="button" id="btn-drawer-hoje" class="stage-pill-btn" data-open-drawer="hoje">📅 Hoje &amp; PC</button>
+          <button type="button" id="btn-drawer-mundo" class="stage-pill-btn" data-open-drawer="mundo">🌍 Mundo</button>
+          <button type="button" id="ptt-btn" class="stage-pill-btn" title="Segure ESPAÇO ou este botão para gravar">
+            ⏺ <span id="ptt-label">Segurar</span>
+          </button>
+        </div>
+
+        <button type="button" id="btn-more-actions" class="stage-pill-btn more-btn" aria-expanded="false" aria-controls="more-actions-popover">Mais ▾</button>
+      </div>
+
+      <!-- Linha 2: Barra de comando curta -->
+      <form id="command-form" class="stage-cmd-form">
+        <input
+          id="command-input"
+          type="text"
+          autocomplete="off"
+          aria-label="Comando para o J.A.R.V.I.S."
+          placeholder="Digite: agenda, sistema, mundo, globo, agentes, bom dia..."
+        />
+        <button type="submit" class="stage-send-btn">Enviar</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- ==================== ABA 2: OLHO DE DEUS (RADAR SITUACIONAL) ==================== -->
+  <section id="view-gods-eye" class="gods-eye-layout hidden">
+    <div class="ge-toolbar glass-card">
+      <div class="ge-toolbar-left">
+        <h2 class="panel-title no-margin">OLHO DE DEUS v2 // DALLAS (TEXAS) • BRASIL • MUNDO</h2>
+        <div class="ge-layer-pills">
+          <button type="button" class="micro-pill-btn ge-pillar-filter active" data-pillar="all">🌐 Todos</button>
+          <button type="button" class="micro-pill-btn ge-pillar-filter" data-pillar="dallas">🇺🇸 Dallas / Texas</button>
+          <button type="button" class="micro-pill-btn ge-pillar-filter" data-pillar="immigration">🛂 Imigração EUA</button>
+          <button type="button" class="micro-pill-btn ge-pillar-filter" data-pillar="brasil">🇧🇷 Brasil</button>
+          <button type="button" class="micro-pill-btn ge-pillar-filter" data-pillar="world">🌍 Mundo</button>
+        </div>
+        <div class="ge-layer-pills">
+          <label class="layer-pill">
+            <input type="checkbox" class="ge-layer-toggle" value="dallas_focus" checked />
+            <span>Dallas/TX</span>
+          </label>
+          <label class="layer-pill">
+            <input type="checkbox" class="ge-layer-toggle" value="weather_events" checked />
+            <span>Clima &amp; Eventos</span>
+          </label>
+          <label class="layer-pill">
+            <input type="checkbox" class="ge-layer-toggle" value="market" checked />
+            <span>Mercado Financeiro</span>
+          </label>
+          <label class="layer-pill">
+            <input type="checkbox" class="ge-layer-toggle" value="news_intel" checked />
+            <span>Notícias &amp; Pesquisa</span>
+          </label>
+          <label class="layer-pill">
+            <input type="checkbox" class="ge-layer-toggle" value="space_infra" checked />
+            <span>Espaço &amp; Infra</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="ge-toolbar-right">
+        <input id="ge-city-input" class="ge-input" type="text" placeholder="Foco (ex.: São Paulo)" />
+        <button id="ge-refresh-btn" class="hud-btn primary">Varredura Agora</button>
+        <button id="ge-snapshot-btn" class="hud-btn subtle" title="Salvar snapshot JSON completo no HD Externo / Fallback">
+          Arquivar no HD
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card ge-map-panel">
+      <div class="ge-map-header">
+        <span class="ge-map-title" id="ge-focus-banner">FOCO REGIONAL: CARREGANDO...</span>
+        <div class="ge-legend">
+          <span class="legend-item"><i class="dot dot-focus"></i> Brasil (Foco)</span>
+          <span class="legend-item"><i class="dot dot-dallas"></i> Dallas, TX (EUA)</span>
+          <span class="legend-item"><i class="dot dot-quake"></i> Terremotos (USGS)</span>
+          <span class="legend-item"><i class="dot dot-eonet"></i> Queimadas / Tempestades (NASA)</span>
+          <span class="legend-item"><i class="dot dot-iss"></i> ISS (Ao Vivo)</span>
+        </div>
+      </div>
+      <div class="ge-map-stage">
+        <div class="ge-globe-controls" aria-label="Controles do Globo 3D">
+          <button type="button" id="globe-fly-dallas" class="micro-pill-btn">🇺🇸 Dallas/TX</button>
+          <button type="button" id="globe-fly-brasil" class="micro-pill-btn">🇧🇷 Brasil</button>
+          <button type="button" id="globe-fly-iss" class="micro-pill-btn">🛰 ISS</button>
+          <button type="button" id="globe-toggle-spin" class="micro-pill-btn active">↻ Girar 3D</button>
+        </div>
+        <canvas id="gods-eye-map-canvas" class="hidpi-canvas"></canvas>
+        <div id="ge-map-tooltip" class="ge-map-tooltip hidden"></div>
+      </div>
+      <div class="ge-map-footer">
+        <span id="ge-last-updated">Última varredura: --</span>
+        <span id="ge-selected-marker">Passe o mouse ou clique em um marcador no radar para inspecionar.</span>
+      </div>
+    </div>
+
+    <!-- PILAR 1 EM DESTAQUE: FOCO DALLAS, TEXAS (EUA) -->
+    <article class="glass-card ge-dallas-card" data-pillar-card="dallas,immigration">
+      <div class="card-head">
+        <span class="card-icon">🇺🇸</span>
+        <h2>PILAR 1 — FOCO DALLAS, TEXAS (EUA): VAGAS TI, CUSTO DE VIDA &amp; IMIGRAÇÃO OFICIAL</h2>
+        <span class="micro-badge online">DFW • TEXAS</span>
+      </div>
+      <div id="ge-dallas-weather" class="ge-dallas-hero">Carregando inteligência Dallas/Texas...</div>
+      <div class="ge-dallas-3col">
+        <div>
+          <h4 class="panel-subtitle">💼 VAGAS TECH / TI / AUTOMAÇÃO EM DALLAS</h4>
+          <div id="ge-dallas-jobs" class="ge-scroll-list"></div>
+        </div>
+        <div>
+          <h4 class="panel-subtitle">🛂 VISTOS, PASSAPORTE &amp; IMIGRAÇÃO EUA (OFICIAL)</h4>
+          <div id="ge-dallas-immigration" class="ge-scroll-list"></div>
+        </div>
+        <div>
+          <h4 class="panel-subtitle">📰 NOTÍCIAS LOCAIS DALLAS &amp; TEXAS</h4>
+          <div id="ge-dallas-news" class="ge-scroll-list"></div>
+        </div>
+      </div>
+    </article>
+
+    <div class="ge-grid">
+      <article class="glass-card ge-card v2-accent-emerald" data-layer-card="weather_events" data-pillar-card="brasil">
+        <h3 class="panel-title">🇧🇷 PILAR 2 — BRASIL: CLIMA REGIONAL, ECONOMIA &amp; MANCHETES</h3>
+        <div id="ge-weather-box" class="ge-weather-box">Carregando dados meteorológicos...</div>
+        <div id="ge-alerts-box" class="ge-alerts-box"></div>
+        <div id="ge-pillar-brasil-list" class="ge-scroll-list"></div>
+        <div id="ge-events-list" class="ge-scroll-list" style="margin-top:6px;"></div>
+      </article>
+
+      <article class="glass-card ge-card v2-accent-gold" data-layer-card="market" data-pillar-card="brasil,world">
+        <h3 class="panel-title">💹 MERCADO FINANCEIRO (DÓLAR, IBOVESPA, S&amp;P 500 &amp; WATCHLIST)</h3>
+        <div id="ge-currencies-grid" class="ge-ticker-grid"></div>
+        <h4 class="panel-subtitle">BOLSAS (BRASIL &amp; EXTERIOR)</h4>
+        <div id="ge-indices-grid" class="ge-ticker-grid"></div>
+        <h4 class="panel-subtitle">ATIVOS ACOMPANHADOS</h4>
+        <div id="ge-watchlist-grid" class="ge-ticker-grid"></div>
+        <form id="ge-add-asset-form" class="ge-inline-form">
+          <input id="ge-asset-symbol" class="ge-input" type="text" placeholder="Adicionar código (ex.: BBAS3.SA, MSFT, BTC-USD)" />
+          <button type="submit" class="hud-btn subtle">+ Ativo</button>
+        </form>
+      </article>
+
+      <article class="glass-card ge-card v2-accent-magenta" data-layer-card="news_intel" data-pillar-card="world">
+        <h3 class="panel-title">🌍 PILAR 3 — MUNDO: EVENTOS CRUCIAIS, IA &amp; GEOPOLÍTICA</h3>
+        <form id="ge-research-form" class="ge-inline-form">
+          <input id="ge-research-input" class="ge-input" type="text" placeholder="Pesquisar na internet e salvar no Segundo Cérebro..." />
+          <button type="submit" class="hud-btn primary">Estudar</button>
+        </form>
+        <div id="ge-research-preview" class="ge-research-preview hidden"></div>
+        <div id="ge-pillar-world-list" class="ge-scroll-list" style="margin-bottom:6px;"></div>
+        <div id="ge-news-list" class="ge-scroll-list"></div>
+      </article>
+
+      <article class="glass-card ge-card v2-accent-cyan" data-layer-card="space_infra" data-pillar-card="world,brasil">
+        <h3 class="panel-title">🛰 ESPAÇO (ISS / NOAA), INFRAESTRUTURA &amp; CONECTORES</h3>
+        <div id="ge-space-box" class="ge-space-box">Coletando telemetria orbital (ISS &amp; NOAA)...</div>
+        <h4 class="panel-subtitle">CONECTORES &amp; SERVIÇOS</h4>
+        <div id="ge-connectors-list" class="ge-connectors-grid"></div>
+        <h4 class="panel-subtitle">CONTROLE RÁPIDO DE MÍDIA / SPOTIFY</h4>
+        <div class="media-controls">
+          <button class="hud-btn subtle media-cmd" data-cmd="musica anterior">⏮ Anterior</button>
+          <button class="hud-btn primary media-cmd" data-cmd="tocar musica">⏯ Tocar / Pausar</button>
+          <button class="hud-btn subtle media-cmd" data-cmd="proxima musica">⏭ Próxima</button>
+          <button class="hud-btn subtle media-cmd" data-cmd="abrir spotify">Abrir Spotify</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== ABA 3: HQ ISOMÉTRICO REALISTA (TELA CHEIA) & MAESTRI ==================== -->
+  <section id="view-agents" class="subview-layout hidden">
+    <!-- HQ Isométrico Realista / Grafo Radial com Toggle + Tela Cheia + Fluxos + Comms Dock -->
+    <article class="glass-card office-stage-card">
+      <div class="card-head">
+        <span class="card-icon">🏢</span>
+        <h2>HQ ISOMÉTRICO 6 ANDARES {{JARVIS_VERSION}} // 29 AGENTES, PAISAGEM, ELEVADOR &amp; MAESTRI</h2>
+        <div class="office-head-badges">
+          <div class="office-view-toggle">
+            <button id="office-mode-iso" class="micro-pill-btn active" title="HQ Isométrico Realista (Canvas HiDPI)">🏢 Isométrico</button>
+            <button id="office-mode-radial" class="micro-pill-btn" title="Visão Grafo Radial">🕸 Radial</button>
+          </div>
+          <span id="office-active-badge" class="micro-badge">0 ATIVOS</span>
+          <span id="office-deliveries-badge" class="micro-badge online">0 ENTREGAS</span>
+          <button id="office-quality-btn" class="micro-pill-btn" title="Alternar qualidade/FPS (AUTO, Alta, Média, Econômica)">⚡ Q:AUTO</button>
+          <button id="office-maestri-sync-btn" class="micro-pill-btn" title="Sincronização bidirecional com Maestri (exporta papéis + lê status_inbox.json)">⇄ Maestri</button>
+          <button id="office-pipeline-btn" class="micro-pill-btn" title="Executar Pipeline encadeado: Pesquisa → Afiliados → QA Automático">🔗 Pipeline QA</button>
+          <button id="office-radar-btn" class="micro-pill-btn" title="Disparar pipeline de Afiliados agora">⚡ Radar Afiliados</button>
+          <button id="office-fullscreen-btn" class="micro-pill-btn primary-pill" title="Expandir HQ para Tela Cheia (Atalho: F | Sair: ESC)">⛶ Tela Cheia</button>
+          <button id="office-refresh-btn" class="micro-pill-btn" title="Atualizar estado do escritório">↻</button>
+        </div>
+      </div>
+      <div id="office-pipeline-banner" class="artifact-status-bar hidden" style="margin-bottom:8px;"></div>
+      <div class="office-stage-grid">
+        <div class="office-canvas-wrap">
+          <div id="office-hq-shell" class="iso-stage-holder hq-with-elevator" data-floor="1">
+            <!-- Barra superior flutuante visível em modo Tela Cheia -->
+            <div id="hq-fs-topbar" class="hq-fs-topbar hidden">
+              <div class="hq-fs-brand">
+                <span class="hq-fs-dot"></span>
+                <strong>J.A.R.V.I.S. HQ {{JARVIS_VERSION}}</strong>
+                <span id="hq-fs-metrics" class="hq-fs-metrics">0 ativos • 0 entregas</span>
+              </div>
+              <div class="hq-fs-actions">
+                <button id="hq-flow-toggle-btn" class="micro-pill-btn active" title="Mostrar/ocultar Quadro de Fluxos">📊 Fluxos</button>
+                <button id="hq-comms-toggle-btn" class="micro-pill-btn active" title="Mostrar/ocultar Chat + Microfone">💬 Comms</button>
+                <button id="hq-fs-pipeline-btn" class="micro-pill-btn" title="Executar Pipeline Pesquisa → Afiliados → QA">🔗 Pipeline</button>
+                <button id="hq-fs-maestri-btn" class="micro-pill-btn" title="Sincronizar Maestri (bidirecional)">⇄ Maestri</button>
+                <button id="hq-fs-exit-btn" class="micro-pill-btn danger-pill" title="Sair da Tela Cheia (ESC ou F)">✕ Sair (ESC)</button>
+              </div>
+            </div>
+
+            <!-- Elevador Vertical na Lateral (fora do prédio — nunca cobre o canvas isométrico!) -->
+            <!-- Compat: 5F Biblioteca migrada para 6F Biblioteca/Teologia/Música -->
+            <aside id="hq-elevator-bar" class="hq-elevator-bar hq-elevator-sidebar" aria-label="Elevador do HQ (6 Andares)">
+              <div class="hq-elev-header">
+                <span class="hq-elev-kicker">ELEVADOR HQ</span>
+                <strong id="hq-floor-banner-title">1F — Comando, Triagem &amp; Rotina</strong>
+                <span id="hq-floor-banner-sub">jarvis_maestro • triagem • agenda_rotina • sentinela</span>
+              </div>
+              <div class="hq-elev-shaft">
+                <div class="hq-elev-rail" aria-hidden="true">
+                  <div id="hq-elev-cabin" class="hq-elev-cabin"></div>
+                </div>
+                <div class="hq-elev-buttons">
+                  <button type="button" class="hq-floor-btn" data-floor="6" title="Andar 6: Biblioteca, Teologia, Música &amp; Segundo Cérebro"><span class="floor-dot"></span><span>6F Biblioteca</span></button>
+                  <button type="button" class="hq-floor-btn" data-floor="5" title="Andar 5: Expansão Global (Dallas/TX), Carreira &amp; ADS"><span class="floor-dot"></span><span>5F Dallas/ADS</span></button>
+                  <button type="button" class="hq-floor-btn" data-floor="4" title="Andar 4: Laboratório de Cibersegurança (WSL)"><span class="floor-dot"></span><span>4F Cyber WSL</span></button>
+                  <button type="button" class="hq-floor-btn" data-floor="3" title="Andar 3: Negócios, Afiliados &amp; Conteúdo"><span class="floor-dot"></span><span>3F Negócios</span></button>
+                  <button type="button" class="hq-floor-btn" data-floor="2" title="Andar 2: Engenharia, RPA &amp; Poliglota"><span class="floor-dot"></span><span>2F Eng/RPA</span></button>
+                  <button type="button" class="hq-floor-btn active" data-floor="1" title="Andar 1: Comando, Triagem &amp; Rotina"><span class="floor-dot"></span><span>1F Comando</span></button>
+                </div>
+              </div>
+            </aside>
+
+            <div class="hq-canvas-stage">
+              <canvas id="agents-iso-canvas" class="office-canvas iso-canvas" aria-label="HQ Isométrico Multi-Andares de Agentes"></canvas>
+              <canvas id="agents-office-canvas" class="hidpi-canvas office-canvas hidden" aria-label="Grafo Radial do Escritório de Agentes"></canvas>
+
+              <!-- Controles de câmera + atalho rápido Tela Cheia -->
+              <div id="iso-cam-controls" class="iso-cam-controls">
+                <button id="iso-zoom-in" class="island-icon-btn" title="Aproximar zoom">+</button>
+                <button id="iso-zoom-out" class="island-icon-btn" title="Afastar zoom">−</button>
+                <button id="iso-cam-reset" class="island-icon-btn" title="Centralizar câmera">⌖</button>
+                <button id="iso-toggle-flow-mini" class="island-icon-btn" title="Abrir/ocultar Quadro de Fluxos">📊</button>
+                <button id="iso-toggle-comms-mini" class="island-icon-btn" title="Abrir/ocultar Comms Dock">💬</button>
+                <button id="iso-fs-mini-btn" class="island-icon-btn" title="Alternar Tela Cheia (F)">⛶</button>
+              </div>
+            </div>
+
+            <!-- HUD OVERLAY 1: QUADRO DE FLUXOS DOS AGENTES -->
+            <aside id="hq-flow-overlay" class="hq-overlay-panel hq-flow-overlay hidden" aria-label="Quadro de Fluxos dos Agentes">
+              <div class="hq-overlay-head">
+                <span>📊 QUADRO DE FLUXOS</span>
+                <div class="hq-overlay-head-right">
+                  <span id="hq-flow-latency" class="hq-mini-tag">0 ms</span>
+                  <button id="hq-flow-close-btn" class="island-icon-btn" title="Recolher Fluxos">✕</button>
+                </div>
+              </div>
+              <div id="hq-flow-stages" class="hq-flow-stages"></div>
+              <div id="hq-flow-links" class="hq-flow-links"></div>
+              <div class="hq-flow-footer">
+                <div id="hq-flow-last-label" class="hq-flow-last-label">Sem entregas ainda.</div>
+                <button id="hq-flow-open-last" class="hud-btn primary tiny-btn" disabled title="Abrir última entrega automaticamente">📄 Auto-Open</button>
+              </div>
+            </aside>
+
+            <!-- HUD OVERLAY 2: COMMS DOCK (CHAT COMPACTO + FALA DIRETA INTEGRADA AO AUDIOGATE) -->
+            <aside id="hq-comms-dock" class="hq-overlay-panel hq-comms-dock hidden" aria-label="Comms Dock — Chat e Voz Direta">
+              <div class="hq-overlay-head">
+                <div class="hq-comms-title-wrap">
+                  <span>💬 COMMS DOCK</span>
+                  <span id="hq-comms-gate-badge" class="hq-gate-badge open" title="Status do Duplex Guard (bloqueia microfone durante TTS + cooldown)">MIC LIVRE</span>
+                </div>
+                <div class="hq-overlay-head-right">
+                  <button id="hq-comms-collapse-btn" class="island-icon-btn" title="Recolher/Expandir Comms Dock">▾</button>
+                </div>
+              </div>
+              <div id="hq-comms-body" class="hq-comms-body">
+                <div class="hq-comms-target-row">
+                  <label for="hq-comms-target">Para:</label>
+                  <select id="hq-comms-target" class="hud-select hq-comms-select">
+                    <option value="jarvis">J.A.R.V.I.S. (Maestro)</option>
+                  </select>
+                </div>
+                <div id="hq-comms-feed" class="hq-comms-feed">
+                  <div class="hq-comms-msg assistant"><span class="hq-comms-who">J.A.R.V.I.S.</span> HQ {{JARVIS_VERSION}} pronto, Senhor. Escolha um destinatário ou segure o microfone para falar.</div>
+                </div>
+                <form id="hq-comms-form" class="hq-comms-form">
+                  <input id="hq-comms-input" class="ge-input hq-comms-input" type="text" placeholder="Mensagem curta ou ordem direta..." autocomplete="off" />
+                  <button id="hq-comms-mic-btn" type="button" class="hud-btn subtle tiny-btn hq-mic-btn" title="Segure para falar (protegido por Duplex Guard / AudioGate)">🎤</button>
+                  <button id="hq-comms-send-btn" type="submit" class="hud-btn primary tiny-btn">➤</button>
+                </form>
+              </div>
+            </aside>
+          </div>
+          <div class="office-canvas-hint">Arraste para mover • Scroll para zoom • Teclas <strong>1–6</strong> trocam de andar no Elevador • Tecla <strong>F</strong> para Tela Cheia • Clique no Maestro, Telão ou Avatar.</div>
+        </div>
+        <div class="office-sidebar">
+          <h4 class="panel-subtitle">ENTREGAS REGISTRADAS (AUTO-OPEN)</h4>
+          <div id="office-deliveries-list" class="office-list">
+            <div class="agenda-empty">Nenhuma entrega registrada ainda.</div>
+          </div>
+          <h4 class="panel-subtitle">LOG AO VIVO DO ESCRITÓRIO</h4>
+          <div id="office-events-log" class="office-events-log">
+            <div class="agenda-empty">Aguardando eventos dos agentes...</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="subview-grid-2">
+      <div class="subview-col">
+        <article class="glass-card">
+          <div class="card-head">
+            <span class="card-icon">🤖</span>
+            <h2>FÁBRICA DE AGENTES ESPECIALIZADOS</h2>
+          </div>
+          <div id="agents-roster" class="roster-list"></div>
+
+          <h4 class="panel-subtitle">DESPACHAR TAREFA PARA AGENTE</h4>
+          <form id="agent-dispatch-form" class="stack-form">
+            <div class="form-row">
+              <select id="dispatch-agent-select" class="hud-select"></select>
+              <label class="check-inline">
+                <input type="checkbox" id="dispatch-bg-check" checked />
+                <span>Em segundo plano</span>
+              </label>
+            </div>
+            <div class="form-row">
+              <input id="dispatch-goal-input" class="ge-input" type="text" placeholder="Ex.: Pesquisar novidades de IA local e salvar resumo no Segundo Cérebro" />
+              <button type="submit" class="hud-btn primary">Despachar</button>
+            </div>
+          </form>
+          <pre id="agent-output-box" class="terminal-output hidden"></pre>
+        </article>
+
+        <article class="glass-card">
+          <div class="card-head">
+            <span class="card-icon">➕</span>
+            <h2>CRIAR NOVO AGENTE ESPECIALISTA</h2>
+          </div>
+          <form id="agent-create-form" class="stack-form">
+            <div class="form-row">
+              <input id="new-agent-name" class="ge-input" type="text" placeholder="Nome (ex.: analista_financas)" required />
+              <select id="new-agent-lang" class="hud-select">
+                <option value="python">Python</option>
+                <option value="typescript">TypeScript</option>
+                <option value="powershell">PowerShell</option>
+                <option value="bash">Bash (WSL)</option>
+                <option value="go">Go</option>
+              </select>
+            </div>
+            <input id="new-agent-spec" class="ge-input" type="text" placeholder="Especialidade (ex.: Analisa ações, dólar e notícias econômicas)" required />
+            <input id="new-agent-inst" class="ge-input" type="text" placeholder="Instruções operacionais (opcional)" />
+            <button type="submit" class="hud-btn primary">Criar &amp; Salvar Agente</button>
+          </form>
+        </article>
+      </div>
+
+      <div class="subview-col">
+        <article class="glass-card">
+          <div class="card-head">
+            <span class="card-icon">🎼</span>
+            <h2>INTEGRAÇÃO MAESTRI (THEMAESTRI.APP)</h2>
+          </div>
+          <div id="maestri-status-box" class="info-callout">Verificando instalação do Maestri...</div>
+          <div class="btn-row">
+            <button id="maestri-launch-btn" class="hud-btn primary">Abrir Maestri Desktop</button>
+            <button id="maestri-sync-btn" class="hud-btn subtle">Sincronizar Papéis (.maestri/roles)</button>
+          </div>
+        </article>
+
+        <article class="glass-card">
+          <div class="card-head">
+            <span class="card-icon">⚡</span>
+            <h2>FILA DE TAREFAS EM SEGUNDO PLANO</h2>
+          </div>
+          <div id="bg-tasks-list" class="roster-list">
+            <div class="agenda-empty">Nenhuma tarefa em execução no momento.</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABA 4 (v9.0): CENTRAL WORKSPACES & IA ==================== -->
+  <section id="view-workspaces" class="subview-layout hidden">
+    <article class="glass-card">
+      <div class="card-head">
+        <span class="card-icon">🧩</span>
+        <h2>CENTRAL DE FERRAMENTAS EMBUTIDA // ANTIGRAVITY • CLAUDE • MAESTRI • OPENMAUSBOT</h2>
+        <button id="ws-refresh-btn" class="micro-pill-btn">↻ Atualizar</button>
+      </div>
+      <div id="ws-tools-grid" class="ws-tools-grid">
+        <div class="agenda-empty">Detectando Antigravity, Claude, Maestri e OpenMausBot...</div>
+      </div>
+    </article>
+
+    <div class="subview-grid-2">
+      <div class="subview-col">
+        <article class="glass-card">
+          <div class="card-head">
+            <span class="card-icon">🚀</span>
+            <h2>DELEGAR &amp; ACOMPANHAR EVOLUÇÃO AO VIVO</h2>
+          </div>
+          <form id="ws-delegate-form" class="stack-form">
+            <div class="form-row">
+              <select id="ws-delegate-target" class="hud-select">
+                <option value="antigravity">🚀 Antigravity IDE</option>
+                <option value="claude">🤖 Claude Code CLI</option>
+                <option value="maestri">🎼 Maestri Canvas</option>
+                <option value="mausbot">🖱 OpenMausBot (Approval Broker)</option>
+              </select>
+              <input id="ws-delegate-module" class="ge-input" type="text" placeholder="Módulo alvo (ex.: office, weather, bible)" />
+            </div>
+            <textarea id="ws-delegate-prompt" class="ge-textarea" rows="3" placeholder="Descreva a tarefa a delegar (ex.: otimizar cache ou auditar módulo X)..." required></textarea>
+            <button type="submit" class="hud-btn primary">Despachar Tarefa &amp; Registrar Espelho</button>
+          </form>
+          <pre id="ws-delegate-output" class="terminal-output hidden"></pre>
+        </article>
+
+        <article class="glass-card">
+          <div class="card-head">
+            <span class="card-icon">🖥</span>
+            <h2>PAINEL WEBVIEW LOCAL EMBUTIDO (LOOPBACK 127.0.0.1)</h2>
+          </div>
+          <form id="ws-embed-form" class="ge-inline-form">
+            <input id="ws-embed-url" class="ge-input" type="text" value="http://127.0.0.1:43110" placeholder="URL local (ex.: http://127.0.0.1:43110 ou http://localhost:3000)" />
+            <button type="submit" class="hud-btn primary">Conectar Painel</button>
+          </form>
+          <div id="ws-embed-placeholder" class="info-callout" style="margin-top:8px;">
+            Conecte qualquer servidor web local (OpenMausBot Harness, Maestri Webview ou app dev em <code>127.0.0.1</code>) para monitorar diretamente aqui dentro com proteção CSP.
+          </div>
+          <iframe id="ws-local-iframe" class="ws-local-iframe hidden" title="Workspace Local Embutido"></iframe>
+        </article>
+      </div>
+
+      <div class="subview-col">
+        <article class="glass-card">
+          <div class="card-head">
+            <span class="card-icon">📡</span>
+            <h2>ESPELHO DE LOGS, BRIEFINGS &amp; TAREFAS DELEGADAS</h2>
+          </div>
+          <div id="ws-live-mirror" class="roster-list" style="max-height:480px;">
+            <div class="agenda-empty">Carregando espelho ao vivo...</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABA 5 (v9.0): CIBERSEGURANÇA // LAB WSL ==================== -->
+  <section id="view-cyber-lab" class="subview-layout hidden">
+    <article class="glass-card cyber-hero-card">
+      <div class="cyber-scan-bar" id="cyber-scan-bar" aria-hidden="true"></div>
+      <div class="cyber-hero-row">
+        <div class="cyber-score-card" id="cyber-score-card" data-health="good" title="Nota de saúde do ambiente local">
+          <svg class="cyber-ring-svg" viewBox="0 0 110 110" aria-hidden="true">
+            <circle class="gauge-bg" cx="55" cy="55" r="44" />
+            <circle class="cyber-health-arc" id="cyber-health-arc" cx="55" cy="55" r="44" stroke-dasharray="276.46" stroke-dashoffset="276.46" />
+          </svg>
+          <div class="cyber-score-text">
+            <strong id="cyber-health-score">--</strong>
+            <span>SAÚDE</span>
+          </div>
+        </div>
+        <div class="cyber-hero-main">
+          <div class="card-head">
+            <span class="card-icon">🛡</span>
+            <h2>CIBERSEGURANÇA // LAB WSL &amp; DOCKER (BLUE TEAM + OWASP EDUCACIONAL)</h2>
+            <button type="button" id="cyber-refresh-btn" class="micro-pill-btn">↻ Auditar Ambiente</button>
+          </div>
+          <div id="cyber-health-summary" class="cyber-health-summary">Aguardando auditoria do ambiente...</div>
+          <div id="cyber-env-strip" class="runtimes-grid">
+            <span class="runtime-pill">Verificando WSL, Docker e Trava 127.0.0.1...</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="subview-grid-2">
+      <!-- BLUE TEAM (DEFESA REAL) -->
+      <div class="subview-col">
+        <article class="glass-card v2-accent-emerald">
+          <div class="card-head">
+            <span class="card-icon">🔵</span>
+            <h2>AGENTE BLUE TEAM — DEFESA, HARDENING &amp; AUDITORIA LOCAL</h2>
+          </div>
+          <div class="btn-row">
+            <button id="cyber-blue-ports-btn" class="hud-btn primary">🔍 Auditar Portas Locais</button>
+            <button id="cyber-blue-hardening-btn" class="hud-btn subtle">🛡 Logs SHA-256 &amp; Containers</button>
+          </div>
+          <form id="cyber-blue-headers-form" class="ge-inline-form">
+            <input id="cyber-headers-input" class="ge-input" type="text" value="http://127.0.0.1:8765" placeholder="URL local para auditar headers (ex.: http://127.0.0.1:8765)" />
+            <button type="submit" class="hud-btn primary">Auditar Headers</button>
+          </form>
+          <form id="cyber-blue-static-form" class="ge-inline-form">
+            <input id="cyber-static-file" class="ge-input" type="text" value="ui/server.py" placeholder="Arquivo do projeto (ex.: ui/server.py, sensors/weather.py)" />
+            <button type="submit" class="hud-btn subtle">Análise Estática</button>
+          </form>
+          <pre id="cyber-blue-output" class="terminal-output hidden"></pre>
+          <h4 class="panel-subtitle">CHECKLIST DE HARDENING (HOST / WSL / DOCKER)</h4>
+          <div id="cyber-hardening-list" class="doctor-list"></div>
+        </article>
+      </div>
+
+      <!-- RED TEAM EDUCACIONAL (OWASP & THREAT MODELING EM LAB LOCAL) -->
+      <div class="subview-col">
+        <article class="glass-card v2-accent-danger">
+          <div class="card-head">
+            <span class="card-icon">🔴</span>
+            <h2>AGENTE RED TEAM — OWASP TOP 10 &amp; THREAT MODELING (LAB LOCAL)</h2>
+          </div>
+          <div class="info-callout">
+            <strong>Trava Ética Obrigatória:</strong> atua exclusivamente em alvos locais autorizados (<code>127.0.0.1</code> / <code>localhost</code> / containers de lab) ensinando mecanismos conceituais, código vulnerável vs. corrigido e detecção Blue Team.
+          </div>
+          <div id="cyber-owasp-pills" class="pill-strip"></div>
+          <form id="cyber-red-form" class="stack-form">
+            <div class="form-row">
+              <select id="cyber-red-topic" class="hud-select">
+                <option value="injection">A03 — Injection (SQL / Command / Prompt)</option>
+                <option value="access_control">A01 — Broken Access Control / IDOR</option>
+                <option value="xss_csp">XSS &amp; Content-Security-Policy</option>
+                <option value="misconfig">A05 — Hardening Docker / WSL / Config</option>
+                <option value="ssrf">A10 — Server-Side Request Forgery (SSRF)</option>
+                <option value="auth_csrf">A07 — Autenticação, Sessão &amp; CSRF</option>
+              </select>
+              <input id="cyber-red-target" class="ge-input" type="text" placeholder="URL local (ex.: http://localhost:3000)" />
+            </div>
+            <button type="submit" class="hud-btn danger">Estudar Vetor &amp; Defesa Passo a Passo</button>
+          </form>
+          <div id="cyber-red-output" style="margin-top:10px;">
+            <div class="agenda-empty">Escolha um módulo OWASP acima para estudar a mecânica conceitual, código seguro e regras de detecção Blue Team.</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABA 6: CONEXÕES PLUG-AND-PLAY ==================== -->
+  <section id="view-connections" class="subview-layout hidden">
+    <article class="glass-card">
+      <div class="connections-hero-strip">
+        <div>
+          <div class="card-head" style="margin-bottom:4px;">
+            <span class="card-icon">🔌</span>
+            <h2>CENTRAL DE CONEXÕES PLUG-AND-PLAY // ZERO EDIÇÃO MANUAL</h2>
+            <span id="connections-summary-badge" class="micro-badge online">0 CONECTADO(S)</span>
+          </div>
+          <p style="font-size:.76rem;color:var(--text-dim);">
+            Conecte, teste e desconecte IAs, mensageria, Google Workspace, GitHub, Notion e automações locais com proteção <code>127.0.0.1</code> + token 256-bit e mascaramento automático de credenciais.
+          </p>
+        </div>
+        <button id="connections-refresh-btn" class="hud-btn primary tiny-btn">↻ Atualizar Status</button>
+      </div>
+      <div class="connections-filter-bar">
+        <button type="button" class="micro-pill-btn conn-cat-filter active" data-cat="all">🌐 Todas</button>
+        <button type="button" class="micro-pill-btn conn-cat-filter" data-cat="ai">🧠 IAs &amp; Voz</button>
+        <button type="button" class="micro-pill-btn conn-cat-filter" data-cat="productivity">💬 Comunicação &amp; Produtividade</button>
+        <button type="button" class="micro-pill-btn conn-cat-filter" data-cat="system">⚙ Automação &amp; Sistema</button>
+      </div>
+    </article>
+
+    <div id="connections-cards-root">
+      <div class="agenda-empty">Carregando cartões de conexões...</div>
+    </div>
+  </section>
+
+  <!-- ==================== ABA 7: MOTOR POLIGLOTA, DOCTOR & CONECTORES ==================== -->
+  <section id="view-polyglot" class="subview-layout hidden">
+    <div class="subview-grid-2">
+      <div class="subview-col">
+        <article class="glass-card">
+          <div class="card-head">
+            <span class="card-icon">🧬</span>
+            <h2>MOTOR POLIGLOTA &amp; AUTO-EVOLUÇÃO SEGURA</h2>
+          </div>
+          <h4 class="panel-subtitle">LINGUAGENS DISPONÍVEIS (WINDOWS / WSL / DOCKER)</h4>
+          <div id="polyglot-runtimes-grid" class="runtimes-grid"></div>
+
+          <h4 class="panel-subtitle">MÓDULOS EM modules/polyglot/</h4>
+          <div id="polyglot-modules-list" class="roster-list"></div>
+          <pre id="polyglot-output-box" class="terminal-output hidden"></pre>
+        </article>
+
+        <article class="glass-card">
+          <div class="card-head">
+            <span class="card-icon">🛠</span>
+            <h2>CRIAR MÓDULO MULTI-LINGUAGEM</h2>
+          </div>
+          <form id="polyglot-create-form" class="stack-form">
+            <div class="form-row">
+              <select id="poly-lang-select" class="hud-select">
+                <option value="python">Python (.py)</option>
+                <option value="typescript">TypeScript (.ts - Node 24)</option>
+                <option value="javascript">JavaScript (.mjs - Node)</option>
+                <option value="sql">SQL (.sql - SQLite Sandbox)</option>
+                <option value="go">Go (.go)</option>
+                <option value="rust">Rust (.rs)</option>
+                <option value="c">C (.c)</option>
+                <option value="cpp">C++ (.cpp)</option>
+                <option value="java">Java (.java)</option>
+                <option value="csharp">C# (.cs)</option>
+                <option value="powershell">PowerShell (.ps1)</option>
+                <option value="bash">Bash (.sh - WSL)</option>
+              </select>
+              <input id="poly-mod-name" class="ge-input" type="text" placeholder="Nome (ex.: teste_rapido)" required />
+            </div>
+            <textarea id="poly-mod-code" class="ge-textarea" rows="4" placeholder="console.log('JARVIS Poliglota Online!');" required></textarea>
+            <div class="btn-row">
+              <button type="submit" class="hud-btn primary">Salvar Módulo (com Backup Automático)</button>
+              <button type="button" class="hud-btn subtle" data-cmd="JARVIS, reverter evolucao">Reverter Última Evolução</button>
+            </div>
+          </form>
+        </article>
+      </div>
+
+      <div class="subview-col">
+        <article class="glass-card">
+          <div class="card-head">
+            <span class="card-icon">🩺</span>
+            <h2>DIAGNÓSTICO DO AMBIENTE (JARVIS DOCTOR)</h2>
+            <button type="button" id="run-doctor-btn" class="hud-btn primary tiny-btn">Executar Agora</button>
+          </div>
+          <div id="doctor-progress-wrap" class="doctor-progress-wrap hidden" aria-live="polite">
+            <div class="doctor-progress-head">
+              <span id="doctor-progress-text">Verificando itens...</span>
+              <strong id="doctor-progress-pct">0%</strong>
+            </div>
+            <div class="progress-track"><div id="doctor-progress-bar" class="progress-bar emerald" style="width:0%"></div></div>
+          </div>
+          <div id="doctor-results-list" class="doctor-list">
+            <div class="hud-empty-state"><strong>Checklist pronto para auditoria</strong><span class="hud-empty-hint">Clique em "Executar Agora" para marcar item por item (Python, Áudio, Modelos, Docker, WSL, Maestri e HD).</span></div>
+          </div>
+        </article>
+
+        <article class="glass-card">
+          <div class="card-head">
+            <span class="card-icon">🔌</span>
+            <h2>SERVIÇO NATIVO, BOOT &amp; CONECTORES</h2>
+          </div>
+          <div id="connectors-matrix" class="ge-connectors-grid"></div>
+          <div class="btn-row">
+            <button id="toggle-boot-btn" class="hud-btn subtle">Configurar Início no Windows</button>
+            <button class="hud-btn subtle" data-cmd="JARVIS, assumir controle do pc">Assumir Controle PC</button>
+            <button class="hud-btn subtle" data-cmd="JARVIS, liberar controle">Liberar Controle</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RODAPÉ ==================== -->
+  <footer class="hud-footer full-only">
+    <div class="foot-item">COGNIÇÃO NEURAL: <strong id="foot-cognition" class="c-cyan">SINCRONIZADA</strong></div>
+    <div class="foot-item">TEMPO ATIVO: <strong id="foot-uptime">--</strong></div>
+    <div class="foot-item">PROTOCOLO: <strong id="foot-protocol" class="c-cyan">MODO ASSISTENTE</strong></div>
+    <div class="foot-item">DUAS PALMAS: <strong id="foot-claps" class="c-gold">EM ESPERA</strong></div>
+    <div class="foot-item">INÍCIO NO WINDOWS: <strong id="foot-boot">DESATIVADO</strong></div>
+  </footer>
+
+  <!-- Drawer/Modal Interativo do Agente (Clique no Avatar Estilo Habbo) -->
+  <div id="agent-drawer-modal" class="artifact-modal hidden" role="dialog" aria-label="Painel Interativo do Agente">
+    <div class="artifact-modal-card glass-card agent-drawer-card">
+      <div class="artifact-modal-head">
+        <div>
+          <span id="agent-drawer-state" class="micro-badge online">DISPONÍVEL</span>
+          <h3 id="agent-drawer-name" class="artifact-modal-title">Agente</h3>
+          <div id="agent-drawer-role" class="artifact-path-line"></div>
+        </div>
+        <button id="agent-drawer-close" class="hud-btn subtle tiny-btn">✕</button>
+      </div>
+      <div class="progress-track" style="height:6px;">
+        <div id="agent-drawer-progress" class="progress-bar cyan" style="width:0%"></div>
+      </div>
+      <div id="agent-drawer-detail" class="artifact-status-bar">Em prontidão.</div>
+
+      <form id="agent-drawer-form" class="island-inline-form">
+        <input id="agent-drawer-input" class="ge-input" type="text" placeholder="Dar ordem direta para este agente..." required />
+        <button type="submit" class="hud-btn primary tiny-btn">Enviar Ordem</button>
+      </form>
+
+      <div class="btn-row">
+        <button id="agent-drawer-open-delivery" class="hud-btn primary tiny-btn">📄 Última Entrega</button>
+        <button id="agent-drawer-maestri" class="hud-btn subtle tiny-btn">🎼 Abrir no Maestri</button>
+        <button id="agent-drawer-antigravity" class="hud-btn subtle tiny-btn">🚀 Delegar Antigravity</button>
+        <button id="agent-drawer-claude" class="hud-btn subtle tiny-btn">🤖 Delegar Claude</button>
+      </div>
+
+      <h4 class="panel-subtitle">ATIVIDADE RECENTE DO AGENTE</h4>
+      <div id="agent-drawer-log" class="office-events-log"></div>
+    </div>
+  </div>
+
+  <!-- Modal / Painel de Entrega Automática de Artefato (Contrato de Entrega) -->
+  <div id="artifact-modal" class="artifact-modal hidden" role="dialog" aria-label="Entrega de Artefato do Agente">
+    <div class="artifact-modal-card glass-card">
+      <div class="artifact-modal-head">
+        <div>
+          <span id="artifact-modal-agent" class="micro-badge online">AGENTE</span>
+          <h3 id="artifact-modal-title" class="artifact-modal-title">Entrega de Documento</h3>
+        </div>
+        <button id="artifact-modal-close-btn" class="hud-btn subtle tiny-btn">✕</button>
+      </div>
+      <div id="artifact-modal-status" class="artifact-status-bar">Validando entrega...</div>
+      <div id="artifact-modal-path" class="artifact-path-line"></div>
+      <pre id="artifact-modal-preview" class="artifact-preview-box"></pre>
+      <div class="btn-row">
+        <button id="artifact-modal-open-btn" class="hud-btn primary">Abrir no App Padrão</button>
+        <button id="artifact-modal-copy-btn" class="hud-btn subtle">Copiar Caminho</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paleta de Comandos Global (Ctrl+K) -->
+  <div id="cmd-palette-modal" class="cmd-palette-modal hidden" role="dialog" aria-modal="true" aria-label="Paleta de Comandos J.A.R.V.I.S.">
+    <div class="cmd-palette-card">
+      <div class="cmd-palette-head">
+        <span class="cmd-pal-kbd">Ctrl+K</span>
+        <input id="cmd-palette-input" class="cmd-palette-input" type="text" autocomplete="off" placeholder="Ir para aba, trocar andar 1F–6F, rodar Doctor ou enviar comando..." aria-label="Buscar comando ou aba" />
+        <button type="button" id="cmd-palette-close" class="drawer-close-btn" aria-label="Fechar paleta">✕</button>
+      </div>
+      <div id="cmd-palette-list" class="cmd-palette-list" role="listbox"></div>
+      <div class="cmd-palette-foot">
+        <span>↑↓ navegar • Enter executar • Esc fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pilha de notificações flutuantes + compatibilidade #hud-toast -->
+  <div id="hud-toast-stack" class="hud-toast-stack" aria-live="polite"></div>
+  <div id="hud-toast" class="hud-toast hidden" aria-hidden="true"></div>
+
+  <audio id="jarvis-audio-player" hidden></audio>
+  <script src="/static/js/raf_scheduler.js"></script>
+  <script src="/static/js/state_machine.js"></script>
+  <script src="/static/js/ui_sounds.js"></script>
+  <script src="/static/js/card_tilt.js"></script>
+  <script src="/static/js/command_palette.js"></script>
+  <script src="/static/core3d.js"></script>
+  <script src="/static/js/voice_tts.js"></script>
+  <script src="/static/js/island.js"></script>
+  <script src="/static/js/office_iso.js"></script>
+  <script src="/static/js/office.js"></script>
+  <script src="/static/js/v9_panels.js"></script>
+  <script src="/static/js/gods_eye_globe.js"></script>
+  <script src="/static/js/connections_v10.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

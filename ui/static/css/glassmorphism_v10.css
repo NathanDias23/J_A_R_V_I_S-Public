@@ -1,0 +1,267 @@
+/* ==============================================================================
+ * J.A.R.V.I.S. — Camada Glassmorphism, Tom por Aba & Transições Fluidas
+ * Alinhado aos tokens de tokens.css (#050A18 / #0E1A33 / #E8F4FF / #9FB3D1).
+ * ============================================================================== */
+
+:root {
+  --glass-bg: linear-gradient(155deg, rgba(14, 26, 51, 0.80) 0%, rgba(8, 16, 36, 0.88) 100%);
+  --glass-bg-hover: linear-gradient(155deg, rgba(18, 34, 66, 0.86) 0%, rgba(10, 20, 44, 0.92) 100%);
+  --glass-border: rgb(var(--tab-accent-rgb) / 0.28);
+  --glass-border-hi: rgb(var(--tab-accent-rgb) / 0.62);
+  --glass-shadow: 0 14px 36px rgba(2, 6, 18, 0.52), inset 0 1px 0 rgba(232, 244, 255, 0.09);
+}
+
+@keyframes viewFadeSlide {
+  from { opacity: 0; transform: translateY(8px) scale(0.996); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+main:not(.hidden),
+section.gods-eye-layout:not(.hidden),
+section.subview-layout:not(.hidden) {
+  animation: viewFadeSlide 0.26s var(--ease-fluid);
+}
+
+/* Camada 1: Cartões de vidro com borda de luz na cor da aba */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(135%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(135%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 14px;
+  transition: border-color 0.22s var(--ease-fluid), transform 0.22s var(--ease-fluid), box-shadow 0.22s var(--ease-fluid);
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 16px;
+  width: 78px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--tab-accent), rgb(var(--state-rgb) / 0.6), transparent);
+}
+
+.glass-card:hover {
+  border-color: var(--glass-border-hi);
+}
+
+.glass-card .card-head h2,
+.panel-title {
+  color: var(--text-primary);
+}
+
+.glass-card .card-head h2 {
+  text-shadow: 0 0 12px rgb(var(--tab-accent-rgb) / 0.28);
+}
+
+/* ==================== GLOBO 3D INTERATIVO ==================== */
+.ge-map-stage {
+  position: relative;
+  min-height: 350px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgb(var(--tab-accent-rgb) / 0.34);
+  background: radial-gradient(circle at 50% 50%, #0A1C3E 0%, #050A18 100%);
+}
+
+#gods-eye-map-canvas {
+  width: 100%;
+  height: 360px;
+  display: block;
+  cursor: grab;
+}
+
+.ge-globe-controls {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  z-index: 5;
+}
+
+.ge-globe-controls .micro-pill-btn {
+  background: rgba(14, 26, 51, 0.86);
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid rgb(var(--tab-accent-rgb) / 0.42);
+}
+
+/* ==================== MULTI-IA BARRA ==================== */
+.multi-ai-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(14, 26, 51, 0.72);
+  border: 1px solid rgba(167, 139, 250, 0.38);
+}
+
+.multi-ai-pill {
+  font-family: var(--font-display);
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(167, 139, 250, 0.16);
+  border: 1px solid rgba(167, 139, 250, 0.48);
+  color: #E8F4FF;
+}
+
+.multi-ai-pill.ok {
+  background: rgba(52, 245, 160, 0.14);
+  border-color: rgba(52, 245, 160, 0.52);
+  color: #B8FCE0;
+}
+
+/* ==================== ABA CONEXÕES ==================== */
+.connections-hero-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.connections-filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.connections-category-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--tab-accent);
+  margin: 14px 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.connections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+  gap: 12px;
+}
+
+.conn-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid rgb(var(--tab-accent-rgb) / 0.26);
+  transition: transform 0.2s var(--ease-fluid), border-color 0.2s var(--ease-fluid), box-shadow 0.2s var(--ease-fluid);
+}
+
+.conn-card:hover {
+  transform: translateY(-2px);
+  border-color: rgb(var(--tab-accent-rgb) / 0.58);
+  box-shadow: 0 12px 30px rgba(2, 6, 18, 0.58);
+}
+
+.conn-card.connected {
+  border-color: rgba(52, 245, 160, 0.45);
+}
+
+.conn-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.conn-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.conn-status-pill {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+
+.conn-status-pill.on {
+  background: rgba(52, 245, 160, 0.16);
+  color: #34F5A0;
+  border: 1px solid rgba(52, 245, 160, 0.55);
+}
+
+.conn-status-pill.off {
+  background: rgba(159, 179, 209, 0.14);
+  color: var(--text-secondary);
+  border: 1px solid rgba(159, 179, 209, 0.35);
+}
+
+.conn-card-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.conn-masked-row {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #B7E4FF;
+  background: rgba(5, 10, 24, 0.65);
+  border: 1px solid rgb(var(--tab-accent-rgb) / 0.22);
+  padding: 6px 9px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.conn-fields-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.conn-field-label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 3px;
+}
+
+.conn-card-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.conn-feedback {
+  font-size: 12px;
+  font-family: var(--font-body);
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(5, 10, 24, 0.78);
+  border-left: 3px solid var(--tab-accent);
+  color: var(--text-primary);
+}
+
+.conn-feedback.ok { border-left-color: #34F5A0; color: #C6FDE4; }
+.conn-feedback.err { border-left-color: #FF4D6D; color: #FFD7DF; }

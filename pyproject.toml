@@ -1,0 +1,48 @@
+[project]
+name = "jarvis-assistant"
+version = "10.1.0"
+description = "J.A.R.V.I.S. — Assistente Pessoal Modular para Windows em Python (CLI, Neural HUD 3D, Multi-IA e Voz)"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.11"
+dependencies = [
+    "python-dotenv>=1.0.1",
+    "psutil>=6.1.0",
+    "numpy>=2.0.0",
+    "sounddevice>=0.5.0",
+    "pystray>=0.19.5",
+    "pillow>=10.4.0",
+    "edge-tts>=6.1.12",
+    "google-api-python-client>=2.150.0",
+    "google-auth-oauthlib>=1.2.1",
+]
+
+[project.optional-dependencies]
+window = ["pywebview>=5.2"]
+spotify = ["spotipy>=2.24.0"]
+voice-extra = [
+    "pyttsx3>=2.98",
+    "SpeechRecognition>=3.10.4",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.7.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = [
+    "data",
+    "backups",
+    ".venv",
+    "modules",
+]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B", "I"]

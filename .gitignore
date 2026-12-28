@@ -1,0 +1,66 @@
+# ==============================================================================
+# JARVIS — .gitignore Blindado (Fortress Security)
+# Impede vazamento acidental de chaves, tokens, bancos locais e logs no Git.
+# ==============================================================================
+
+# Ambiente, segredos e chaves criptográficas
+.env
+.env.*
+!.env.example
+*.secret
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+*.jks
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+credentials.json
+client_secret*.json
+token.json
+google_token.json
+.cache
+.spotify_cache
+.hud_token
+.netrc
+.npmrc
+.pypirc
+
+# Dados gerados em execução, logs, auditoria, bancos SQLite e backups locais
+data/
+logs/
+backups/
+.maestri/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.jsonl
+*.log
+
+# Python & testes
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Repositórios externos temporários para auditoria/referência
+_external_refs/
+
+# Node / Build / IDEs / SO
+node_modules/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

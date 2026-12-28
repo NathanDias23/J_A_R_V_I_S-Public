@@ -1,0 +1,28 @@
+# ==============================================================================
+# J.A.R.V.I.S. v10.1.0 — Dependências Opcionais (Extras Pesados & Lint)
+# Instale apenas o que desejar ativar:
+#   pip install -r requirements-optional.txt
+# ==============================================================================
+
+# --- Ilha Dinâmica Frameless Always-on-Top ---
+pywebview>=5.2
+
+# --- Wake-Word Neural ONNX Local ---
+openwakeword>=0.6.0
+
+# --- Voz Local / Whisper STT Offline ---
+faster-whisper>=1.0.3
+# openai-whisper>=20240930
+pyttsx3>=2.98
+SpeechRecognition>=3.10.4
+# PyAudio>=0.2.14
+
+# --- Telemetria Gestual 3D via Webcam (desligada por padrão) ---
+opencv-python>=4.10.0
+mediapipe>=0.10.14
+
+# --- Spotify OAuth Avançado ---
+spotipy>=2.24.0
+
+# --- Qualidade e Lint (suíte de testes usa unittest da biblioteca padrão) ---
+ruff>=0.7.0

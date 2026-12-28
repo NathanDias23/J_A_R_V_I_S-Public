@@ -1,0 +1,26 @@
+# ==============================================================================
+# J.A.R.V.I.S. v10.1.0 — Dependências Python Principais (Mínimas Necessárias)
+# Nota: O núcleo, o HUD web, o Olho de Deus, a rotação multi-LLM + modo
+# Local-First (Ollama) e o gerador de PDFs operam com a Biblioteca Padrão do
+# Python 3.11+. Os 9 pacotes diretos abaixo habilitam telemetria completa,
+# voz neural gratuita (Edge-TTS), duas palmas DSP, bandeja Windows e Google
+# Workspace OAuth2 (dependências transitivas como requests e google-auth-httplib2
+# são resolvidas automaticamente).
+# Para extras opcionais pesados (pywebview, openwakeword, faster-whisper,
+# opencv/mediapipe, spotipy), consulte `requirements-optional.txt`.
+# ==============================================================================
+
+# --- Núcleo Recomendado (telemetria CPU/RAM/bateria, .env, duas palmas e bandeja Windows) ---
+python-dotenv>=1.0.1
+psutil>=6.1.0
+numpy>=2.0.0
+sounddevice>=0.5.0
+pystray>=0.19.5
+pillow>=10.4.0
+
+# --- Voz Neural Gratuita (voz humana PT-BR sem API key) ---
+edge-tts>=6.1.12
+
+# --- Google Workspace (Drive, Calendar e Gmail via OAuth2) ---
+google-api-python-client>=2.150.0
+google-auth-oauthlib>=1.2.1

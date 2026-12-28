@@ -1,0 +1,545 @@
+/* ==============================================================================
+ * J.A.R.V.I.S. — Design System Tokens, Fontes Locais (Zero CDN) & Estados Base
+ * Paleta oficial:
+ *   Fundo #050A18 | Vidro #0E1A33 | Texto #E8F4FF | Secundário #9FB3D1
+ *   Estados: repouso #22D3EE | ouvindo #34F5A0 | pensando #A78BFA |
+ *            falando #FFB547 | executando #F472B6 | erro #FF4D6D
+ * ============================================================================== */
+
+/* -------------------- FONTES LOCAIS (SIL OFL 1.1) -------------------- */
+@font-face {
+  font-family: "Oxanium";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/static/vendor/fonts/oxanium-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Oxanium";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/static/vendor/fonts/oxanium-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Oxanium";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/static/vendor/fonts/oxanium-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Oxanium";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/static/vendor/fonts/oxanium-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Oxanium";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/static/vendor/fonts/oxanium-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Oxanium";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/static/vendor/fonts/oxanium-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Oxanium";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/static/vendor/fonts/oxanium-latin-ext-800-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Oxanium";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/static/vendor/fonts/oxanium-latin-800-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Exo 2";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/static/vendor/fonts/exo-2-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Exo 2";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/static/vendor/fonts/exo-2-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Exo 2";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/static/vendor/fonts/exo-2-latin-ext-500-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Exo 2";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/static/vendor/fonts/exo-2-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Exo 2";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/static/vendor/fonts/exo-2-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Exo 2";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/static/vendor/fonts/exo-2-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Exo 2";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/static/vendor/fonts/exo-2-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Exo 2";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/static/vendor/fonts/exo-2-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* -------------------- VARIÁVEIS DE TEMA & ESTADO -------------------- */
+:root {
+  color-scheme: dark;
+
+  /* Superfícies & Texto (contraste WCAG AA/AAA verificado) */
+  --bg-base: #050A18;
+  --bg-deep: #050A18;
+  --bg-glass: #0E1A33;
+  --bg-glass-rgb: 14 26 51;
+  --bg-panel: rgba(14, 26, 51, 0.78);
+  --bg-panel-hi: rgba(18, 34, 66, 0.88);
+  --text-primary: #E8F4FF;
+  --text-main: #E8F4FF;
+  --text-secondary: #9FB3D1;
+  --text-dim: #9FB3D1;
+
+  /* Cores de Estado */
+  --state-idle: #22D3EE;
+  --state-listening: #34F5A0;
+  --state-thinking: #A78BFA;
+  --state-speaking: #FFB547;
+  --state-acting: #F472B6;
+  --state-error: #FF4D6D;
+
+  /* Estado ativo (padrão: repouso) */
+  --state-color: #22D3EE;
+  --state-rgb: 34 211 238;
+  --c: 34 211 238;
+
+  /* Tom próprio da aba ativa */
+  --tab-accent: #22D3EE;
+  --tab-accent-rgb: 34 211 238;
+
+  /* Paleta auxiliar */
+  --cyan: #22D3EE;
+  --sky: #38BDF8;
+  --indigo: #6366F1;
+  --violet: #A78BFA;
+  --magenta: #F472B6;
+  --gold: #FFB547;
+  --emerald: #34F5A0;
+  --danger: #FF4D6D;
+
+  /* Bordas e profundidade */
+  --border-glow: rgb(var(--tab-accent-rgb) / 0.30);
+  --border-strong: rgb(var(--tab-accent-rgb) / 0.68);
+  --glass-blur: 14px;
+  --header-h: 64px;
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Tipografia */
+  --font-display: "Oxanium", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Exo 2", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Oxanium", "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+}
+
+/* Estados vivos (com aliases de compatibilidade para eventos legados) */
+body[data-state="idle"]          { --state-color: #22D3EE; --state-rgb: 34 211 238;  --c: 34 211 238; }
+body[data-state="wake_detected"],
+body[data-state="listening"]     { --state-color: #34F5A0; --state-rgb: 52 245 160;  --c: 52 245 160; }
+body[data-state="thinking"]      { --state-color: #A78BFA; --state-rgb: 167 139 250; --c: 167 139 250; }
+body[data-state="speaking"]      { --state-color: #FFB547; --state-rgb: 255 181 71;  --c: 255 181 71; }
+body[data-state="executing"],
+body[data-state="acting"]        { --state-color: #F472B6; --state-rgb: 244 114 182; --c: 244 114 182; }
+body[data-state="alert"],
+body[data-state="error"]         { --state-color: #FF4D6D; --state-rgb: 255 77 109;  --c: 255 77 109; }
+
+/* Tom próprio por aba (títulos e cartões) */
+body[data-view="core"]        { --tab-accent: #22D3EE; --tab-accent-rgb: 34 211 238; }
+body[data-view="gods-eye"]    { --tab-accent: #38BDF8; --tab-accent-rgb: 56 189 248; }
+body[data-view="agents"]      { --tab-accent: #34F5A0; --tab-accent-rgb: 52 245 160; }
+body[data-view="workspaces"]  { --tab-accent: #A78BFA; --tab-accent-rgb: 167 139 250; }
+body[data-view="cyber-lab"]   { --tab-accent: #FF4D6D; --tab-accent-rgb: 255 77 109; }
+body[data-view="connections"] { --tab-accent: #FFB547; --tab-accent-rgb: 255 181 71; }
+body[data-view="polyglot"]    { --tab-accent: #F472B6; --tab-accent-rgb: 244 114 182; }
+
+/* Modos de desempenho */
+body[data-perf="eco"] {
+  --glass-blur: 0px;
+}
+body[data-perf="eco"] .glass-card,
+body[data-perf="eco"] .hud-topbar,
+body[data-perf="eco"] .stage-drawer,
+body[data-perf="eco"] .more-popover,
+body[data-perf="eco"] .island-drawer {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body[data-perf="eco"] .hud-aurora-layer,
+body[data-perf="eco"] .hud-stars-layer {
+  animation: none !important;
+}
+
+/* Fase 6 — Equilibrado (padrão): sem backdrop-filter nos cartões de rolagem.
+   Aurora animada atrás de vários cartões com blur força recomputar o blur a cada quadro.
+   O blur fica só no cabeçalho e nas camadas flutuantes (gavetas, popover, paleta) e,
+   nos cartões, apenas no modo Máximo. Cartões ganham fundo um pouco mais opaco. */
+body:not([data-perf="maximo"]) .glass-card {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: linear-gradient(180deg, rgba(14, 26, 51, 0.88), rgba(10, 18, 38, 0.90));
+}
+/* A aurora só anima no Núcleo (palco principal); nas demais abas fica estática. */
+body:not([data-view="core"]) .hud-aurora-layer {
+  animation-play-state: paused;
+  will-change: auto;
+}
+body.hud-paused .hud-aurora-layer,
+body.hud-paused .hud-stars-layer {
+  animation-play-state: paused;
+}
+
+/* -------------------- CAMADA 0: AURORA + ESTRELAS + BORDA DE ESTADO -------------------- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  box-shadow: inset 0 0 84px rgb(var(--state-rgb) / 0.28), inset 0 0 2px rgb(var(--state-rgb) / 0.55);
+  transition: box-shadow 0.45s var(--ease-fluid), opacity 0.45s var(--ease-fluid);
+}
+
+body[data-state="listening"]::after,
+body[data-state="speaking"]::after,
+body[data-state="acting"]::after,
+body[data-state="error"]::after {
+  box-shadow: inset 0 0 112px rgb(var(--state-rgb) / 0.44), inset 0 0 3px rgb(var(--state-rgb) / 0.80);
+  animation: hudBorderPulse 2.1s ease-in-out infinite;
+}
+
+body[data-state="thinking"]::after {
+  box-shadow: inset 0 0 98px rgb(var(--state-rgb) / 0.36), inset 0 0 2px rgb(var(--state-rgb) / 0.70);
+}
+
+@keyframes hudBorderPulse {
+  0%, 100% { opacity: 0.78; }
+  50% { opacity: 1; }
+}
+
+.hud-aurora-layer {
+  position: fixed;
+  inset: -12%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 52% 40% at 18% 22%, rgb(var(--tab-accent-rgb) / 0.16), transparent 65%),
+    radial-gradient(ellipse 46% 38% at 84% 18%, rgba(167, 139, 250, 0.15), transparent 64%),
+    radial-gradient(ellipse 50% 42% at 52% 88%, rgb(var(--state-rgb) / 0.14), transparent 66%),
+    radial-gradient(ellipse 36% 30% at 78% 72%, rgba(244, 114, 182, 0.10), transparent 65%);
+  animation: hudAuroraDrift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hud-stars-layer {
+  position: fixed;
+  inset: -24px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(232, 244, 255, 0.75) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 26% 74%, rgba(34, 211, 238, 0.65) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 41% 31%, rgba(232, 244, 255, 0.70) 50%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 58% 64%, rgba(167, 139, 250, 0.72) 50%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 73% 24%, rgba(232, 244, 255, 0.75) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 86% 52%, rgba(52, 245, 160, 0.65) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 92% 82%, rgba(255, 181, 71, 0.60) 50%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 8% 88%, rgba(244, 114, 182, 0.55) 50%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 64% 12%, rgba(232, 244, 255, 0.65) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 34% 91%, rgba(34, 211, 238, 0.60) 50%, transparent 100%);
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  transition: transform 0.25s ease-out;
+}
+
+@keyframes hudAuroraDrift {
+  0%   { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+  50%  { transform: translate3d(1.5%, 1.2%, 0) scale(1.03); }
+  100% { transform: translate3d(-0.8%, 1.8%, 0) scale(1.01); }
+}
+
+/* -------------------- BARRAS DE ROLAGEM NO ESTILO DO HUD -------------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--tab-accent-rgb) / 0.45) rgba(5, 10, 24, 0.65);
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: rgba(5, 10, 24, 0.65);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgb(var(--tab-accent-rgb) / 0.65), rgb(var(--state-rgb) / 0.45));
+  border-radius: 999px;
+  border: 2px solid rgba(5, 10, 24, 0.75);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--tab-accent-rgb) / 0.90);
+}
+
+/* -------------------- ESTADOS DE CARREGAMENTO, VAZIO E ERRO -------------------- */
+@keyframes hudSkeletonShimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.hud-skeleton {
+  display: block;
+  min-height: 14px;
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    rgba(232, 244, 255, 0.05) 25%,
+    rgb(var(--tab-accent-rgb) / 0.16) 50%,
+    rgba(232, 244, 255, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: hudSkeletonShimmer 1.4s ease-in-out infinite;
+}
+.hud-skeleton-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 2px;
+}
+
+.hud-empty-state {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px dashed rgb(var(--tab-accent-rgb) / 0.34);
+  background: rgba(5, 10, 24, 0.55);
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.hud-empty-state strong {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.4px;
+}
+.hud-empty-state .hud-empty-hint {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.hud-error-state {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 77, 109, 0.52);
+  border-left: 3px solid var(--state-error);
+  background: rgba(255, 77, 109, 0.10);
+  color: #FFE4E9;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.hud-error-state strong {
+  font-family: var(--font-display);
+  color: #FF8FA3;
+  font-size: 13px;
+}
+
+/* -------------------- ABERTURA ANIMADA (<= 2s, PULÁVEL) -------------------- */
+.hud-boot-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: radial-gradient(circle at 50% 48%, rgba(14, 26, 51, 0.96) 0%, #050A18 72%);
+  transition: opacity 0.35s var(--ease-fluid), visibility 0.35s;
+}
+.hud-boot-intro.done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.boot-ring {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 2px solid rgba(34, 211, 238, 0.25);
+  border-top-color: #22D3EE;
+  border-right-color: #A78BFA;
+  box-shadow: 0 0 36px rgba(34, 211, 238, 0.35);
+  animation: bootSpin 1.1s linear infinite;
+}
+.boot-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.32em;
+  color: var(--text-primary);
+  text-shadow: 0 0 22px rgba(34, 211, 238, 0.65);
+}
+.boot-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.boot-bar-track {
+  width: min(260px, 70vw);
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(232, 244, 255, 0.12);
+  overflow: hidden;
+}
+.boot-bar-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22D3EE, #A78BFA, #34F5A0);
+  animation: bootProgress 1.55s var(--ease-fluid) forwards;
+}
+.boot-skip-btn {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  background: rgba(14, 26, 51, 0.85);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.boot-skip-btn:hover {
+  border-color: #22D3EE;
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.4);
+}
+@keyframes bootSpin { to { transform: rotate(360deg); } }
+@keyframes bootProgress { from { width: 8%; } to { width: 100%; } }
+
+/* -------------------- TOASTS EMPILHÁVEIS -------------------- */
+.hud-toast-stack {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 420;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(380px, 90vw);
+  pointer-events: none;
+}
+.hud-toast-item {
+  pointer-events: auto;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(14, 26, 51, 0.94);
+  border: 1px solid rgb(var(--state-rgb) / 0.55);
+  border-left: 3px solid var(--state-color);
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  animation: toastSlideIn 0.22s var(--ease-fluid);
+}
+.hud-toast-item.err  { border-color: rgba(255, 77, 109, 0.65); border-left-color: #FF4D6D; }
+.hud-toast-item.ok   { border-color: rgba(52, 245, 160, 0.65); border-left-color: #34F5A0; }
+.hud-toast-item.warn { border-color: rgba(255, 181, 71, 0.65); border-left-color: #FFB547; }
+@keyframes toastSlideIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* -------------------- ACESSIBILIDADE & PAUSA AUTOMÁTICA -------------------- */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid #FFFFFF !important;
+  outline-offset: 2px;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+body.hud-paused *,
+body.hud-paused *::before,
+body.hud-paused *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hud-boot-intro { display: none !important; }
+  .hud-stars-layer { transform: none !important; }
+}

@@ -1,0 +1,39 @@
+# Stack opcional do J.A.R.V.I.S. para rodar serviços locais no Docker Desktop
+# Subir Ollama local (economia de cota / Local-First):
+#   docker compose --profile local-llm up -d
+#   docker exec -it jarvis-ollama ollama pull llama3.2:3b
+#
+# Subir Evolution API (WhatsApp API self-hosted):
+#   docker compose --profile whatsapp up -d
+#
+# Subir tudo junto:
+#   docker compose --profile local-llm --profile whatsapp up -d
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: jarvis-ollama
+    profiles: ["local-llm"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - jarvis_ollama_models:/root/.ollama
+
+  evolution-api:
+    image: atendai/evolution-api:latest
+    container_name: jarvis-whatsapp-evolution
+    profiles: ["whatsapp"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      - SERVER_URL=http://127.0.0.1:8080
+      - AUTHENTICATION_API_KEY=${WHATSAPP_API_TOKEN:-jarvis-local-dev-key}
+      - DEL_INSTANCE=false
+    volumes:
+      - jarvis_evolution_instances:/evolution/instances
+
+volumes:
+  jarvis_ollama_models:
+  jarvis_evolution_instances:
